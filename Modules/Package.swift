@@ -14,6 +14,9 @@ let package = Package(
         .library(name: "DesignSystem", targets: ["DesignSystem"]),
         .library(name: "Networking", targets: ["Networking"]),
     ],
+    dependencies: [
+        .package(url: "https://github.com/socketio/socket.io-client-swift.git", from: "16.1.0"),
+    ],
     targets: [
         // MARK: - Core
 
@@ -42,6 +45,7 @@ let package = Package(
             name: "Networking",
             dependencies: [
                 "Core",
+                .product(name: "SocketIO", package: "socket.io-client-swift"),
             ],
             path: "Sources/Networking"
         ),
