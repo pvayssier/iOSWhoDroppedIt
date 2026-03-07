@@ -12,6 +12,7 @@ let package = Package(
         // Briques transverses
         .library(name: "Core", targets: ["Core"]),
         .library(name: "DesignSystem", targets: ["DesignSystem"]),
+        .library(name: "Networking", targets: ["Networking"]),
     ],
     targets: [
         // MARK: - Core
@@ -33,6 +34,16 @@ let package = Package(
             name: "DesignSystem",
             dependencies: ["Core"],
             path: "Sources/DesignSystem"
+        ),
+
+        // MARK: - Networking
+
+        .target(
+            name: "Networking",
+            dependencies: [
+                "Core",
+            ],
+            path: "Sources/Networking"
         ),
     ]
 )
