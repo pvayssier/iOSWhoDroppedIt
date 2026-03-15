@@ -13,8 +13,10 @@ let package = Package(
         .library(name: "Core", targets: ["Core"]),
         .library(name: "DesignSystem", targets: ["DesignSystem"]),
         .library(name: "Networking", targets: ["Networking"]),
+        .library(name: "DI", targets: ["DI"]),
     ],
     dependencies: [
+        .package(url: "https://github.com/hmlongco/Factory.git", from: "2.4.0"),
         .package(url: "https://github.com/socketio/socket.io-client-swift.git", from: "16.1.0"),
     ],
     targets: [
@@ -48,6 +50,18 @@ let package = Package(
                 .product(name: "SocketIO", package: "socket.io-client-swift"),
             ],
             path: "Sources/Networking"
+        ),
+
+        // MARK: - DI
+
+        .target(
+            name: "DI",
+            dependencies: [
+                "Core",
+                "Networking",
+                .product(name: "Factory", package: "Factory"),
+            ],
+            path: "Sources/DI"
         ),
     ]
 )
