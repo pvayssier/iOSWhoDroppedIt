@@ -14,6 +14,9 @@ let package = Package(
         .library(name: "DesignSystem", targets: ["DesignSystem"]),
         .library(name: "Networking", targets: ["Networking"]),
         .library(name: "DI", targets: ["DI"]),
+
+        // Features — produits utilisés par l'app target
+        .library(name: "FeatureRoom", targets: ["FeatureRoom"]),
     ],
     dependencies: [
         .package(url: "https://github.com/hmlongco/Factory.git", from: "2.4.0"),
@@ -62,6 +65,19 @@ let package = Package(
                 .product(name: "Factory", package: "Factory"),
             ],
             path: "Sources/DI"
+        ),
+
+        // MARK: - Features
+
+        // FeatureRoom
+        .target(
+            name: "FeatureRoom",
+            dependencies: [
+                "Core", "DesignSystem", "Networking", "DI",
+                .product(name: "Factory", package: "Factory"),
+            ],
+            path: "Sources/FeatureRoom",
+            exclude: ["Previews"]
         ),
     ]
 )
