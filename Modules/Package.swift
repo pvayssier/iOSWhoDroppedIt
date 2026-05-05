@@ -79,5 +79,13 @@ let package = Package(
             path: "Sources/FeatureRoom",
             exclude: ["Previews"]
         ),
+        .target(
+            name: "FeatureRoomPreviews",
+            dependencies: [
+                "FeatureRoom", "DesignSystem", "Core", "DI",
+                .product(name: "Factory", package: "Factory"),
+            ],
+            path: "Sources/FeatureRoom/Previews"
+        ),
     ]
 )
