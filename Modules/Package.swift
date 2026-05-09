@@ -16,6 +16,7 @@ let package = Package(
         .library(name: "DI", targets: ["DI"]),
 
         // Features — produits utilisés par l'app target
+        .library(name: "FeatureHome", targets: ["FeatureHome"]),
         .library(name: "FeatureRoom", targets: ["FeatureRoom"]),
     ],
     dependencies: [
@@ -68,6 +69,19 @@ let package = Package(
         ),
 
         // MARK: - Features
+
+        // FeatureHome
+        .target(
+            name: "FeatureHome",
+            dependencies: [
+                "Core", "DesignSystem", "Networking", "DI",
+                .product(name: "Factory", package: "Factory"),
+            ],
+            path: "Sources/FeatureHome",
+            // Previews/ est physiquement nesté ici mais compilé par
+            // FeatureHomePreviews uniquement.
+            exclude: ["Previews"]
+        ),
 
         // FeatureRoom
         .target(
