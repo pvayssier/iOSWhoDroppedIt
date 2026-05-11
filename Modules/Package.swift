@@ -82,6 +82,14 @@ let package = Package(
             // FeatureHomePreviews uniquement.
             exclude: ["Previews"]
         ),
+        .target(
+            name: "FeatureHomePreviews",
+            dependencies: [
+                "FeatureHome", "DesignSystem", "Core", "DI",
+                .product(name: "Factory", package: "Factory"),
+            ],
+            path: "Sources/FeatureHome/Previews"
+        ),
 
         // FeatureRoom
         .target(
