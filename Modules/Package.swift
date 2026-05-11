@@ -18,6 +18,7 @@ let package = Package(
         // Features — produits utilisés par l'app target
         .library(name: "FeatureHome", targets: ["FeatureHome"]),
         .library(name: "FeatureRoom", targets: ["FeatureRoom"]),
+        .library(name: "FeatureGame", targets: ["FeatureGame"]),
     ],
     dependencies: [
         .package(url: "https://github.com/hmlongco/Factory.git", from: "2.4.0"),
@@ -108,6 +109,19 @@ let package = Package(
                 .product(name: "Factory", package: "Factory"),
             ],
             path: "Sources/FeatureRoom/Previews"
+        ),
+
+        // FeatureGame — dépend de FeatureRoom car Game/Reveal consomment la
+        // RoomSession + le RoomRepository (vote, nextRound). Couplage naturel :
+        // ce sont deux phases du même cycle de partie.
+        .target(
+            name: "FeatureGame",
+            dependencies: [
+                "Core", "DesignSystem", "Networking", "DI", "FeatureRoom",
+                .product(name: "Factory", package: "Factory"),
+            ],
+            path: "Sources/FeatureGame",
+            exclude: ["Previews"]
         ),
     ]
 )
