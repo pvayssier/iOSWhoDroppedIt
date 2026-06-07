@@ -19,8 +19,13 @@ let package = Package(
         .library(name: "FeatureHome", targets: ["FeatureHome"]),
         .library(name: "FeatureRoom", targets: ["FeatureRoom"]),
         .library(name: "FeatureGame", targets: ["FeatureGame"]),
+        .library(name: "FeatureMusicKit", targets: ["FeatureMusicKit"]),
 
         .library(name: "Previews", targets: ["FeatureHomePreviews", "FeatureRoomPreviews", "FeatureGamePreviews"]),
+
+        // NB : les FeatureXxxPreviews ne sont PAS exposés en products → l'app
+        // target ne peut pas les importer. Ils sont visibles uniquement
+        // depuis Xcode (schémas Modules) pour le canvas de preview.
     ],
     dependencies: [
         .package(url: "https://github.com/hmlongco/Factory.git", from: "2.4.0"),
@@ -132,6 +137,16 @@ let package = Package(
                 .product(name: "Factory", package: "Factory"),
             ],
             path: "Sources/FeatureGame/Previews"
+        ),
+
+        // FeatureMusicKit (pas de Previews pour l'instant — UI non créée)
+        .target(
+            name: "FeatureMusicKit",
+            dependencies: [
+                "Core", "DesignSystem", "DI",
+                .product(name: "Factory", package: "Factory"),
+            ],
+            path: "Sources/FeatureMusicKit"
         ),
     ]
 )
