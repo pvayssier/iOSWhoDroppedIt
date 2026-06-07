@@ -19,6 +19,8 @@ let package = Package(
         .library(name: "FeatureHome", targets: ["FeatureHome"]),
         .library(name: "FeatureRoom", targets: ["FeatureRoom"]),
         .library(name: "FeatureGame", targets: ["FeatureGame"]),
+
+        .library(name: "Previews", targets: ["FeatureHomePreviews", "FeatureRoomPreviews", "FeatureGamePreviews"]),
     ],
     dependencies: [
         .package(url: "https://github.com/hmlongco/Factory.git", from: "2.4.0"),
@@ -122,6 +124,14 @@ let package = Package(
             ],
             path: "Sources/FeatureGame",
             exclude: ["Previews"]
+        ),
+        .target(
+            name: "FeatureGamePreviews",
+            dependencies: [
+                "FeatureGame", "FeatureRoom", "DesignSystem", "Core", "DI",
+                .product(name: "Factory", package: "Factory"),
+            ],
+            path: "Sources/FeatureGame/Previews"
         ),
     ]
 )
