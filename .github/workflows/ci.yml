@@ -69,14 +69,15 @@ jobs:
       - name: Install xcbeautify
         run: brew list xcbeautify >/dev/null 2>&1 || brew install xcbeautify
 
-      # Les tests vivent dans le package SPM (scheme partagé CoreTests) :
-      # build + tests sur simulateur, sans signature, aucun secret requis.
+      # Les tests vivent dans le package SPM (scheme partagé AllTests, qui
+      # agrège les *Tests de chaque module) : build + tests sur simulateur,
+      # sans signature, aucun secret requis.
       - name: Run unit tests
         working-directory: Modules
         run: |
           set -o pipefail
           xcodebuild test \
-            -scheme CoreTests \
+            -scheme AllTests \
             -destination "id=${{ steps.sim.outputs.udid }}" \
             -resultBundlePath "$GITHUB_WORKSPACE/TestResults.xcresult" \
             CODE_SIGNING_ALLOWED=NO \
