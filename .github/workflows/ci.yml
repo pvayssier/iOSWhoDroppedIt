@@ -1,0 +1,92 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Annule un run en cours si un nouveau commit arrive sur la même ref
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Unit tests
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      # Épingle Xcode : on veut la même version majeure que la machine de dev
+      # (SDK iOS 26). latest-stable = le plus récent Xcode stable de l'image runner.
+      - name: Select Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Versions
+        run: |
+          xcodebuild -version
+          swift --version
+
+      # Cache du cache global SwiftPM (clones des dépendances) pour accélérer.
+      - name: Cache SwiftPM
+        uses: actions/cache@v4
+        with:
+          path: ~/Library/Caches/org.swift.swiftpm
+          key: ${{ runner.os }}-spm-${{ hashFiles('Modules/Package.resolved') }}
+          restore-keys: |
+            ${{ runner.os }}-spm-
+
+      # Choisit dynamiquement un iPhone dispo sur le runtime iOS le plus récent
+      # (le nom des simulateurs varie selon la version d'Xcode du runner).
+      - name: Select newest iOS simulator
+        id: sim
+        run: |
+          cat > /tmp/pick_sim.py <<'PY'
+          import json, subprocess, re, sys
+          out = subprocess.check_output(["xcrun", "simctl", "list", "devices", "available", "--json"])
+          data = json.loads(out)["devices"]
+          def ver(rt):
+              m = re.search(r"iOS-(\d+)-(\d+)", rt)
+              return (int(m.group(1)), int(m.group(2))) if m else (0, 0)
+          best, bestv = "", (-1, -1)
+          for rt, devs in data.items():
+              if "iOS" not in rt:
+                  continue
+              v = ver(rt)
+              for d in devs:
+                  if d.get("isAvailable") and d["name"].startswith("iPhone") and v > bestv:
+                      bestv, best = v, d["udid"]
+          if not best:
+              sys.exit("Aucun simulateur iOS disponible sur le runner")
+          print(best)
+          PY
+          UDID=$(python3 /tmp/pick_sim.py)
+          echo "Simulateur sélectionné : $UDID"
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+
+      - name: Install xcbeautify
+        run: brew list xcbeautify >/dev/null 2>&1 || brew install xcbeautify
+
+      # Les tests vivent dans le package SPM (scheme partagé CoreTests) :
+      # build + tests sur simulateur, sans signature, aucun secret requis.
+      - name: Run unit tests
+        working-directory: Modules
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -scheme CoreTests \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -resultBundlePath "$GITHUB_WORKSPACE/TestResults.xcresult" \
+            CODE_SIGNING_ALLOWED=NO \
+            | xcbeautify
+
+      # En cas d'échec, on remonte le bundle de résultats pour diagnostiquer.
+      - name: Upload test results
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: TestResults
+          path: TestResults.xcresult
+          retention-days: 7
