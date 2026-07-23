@@ -32,7 +32,7 @@ struct iOSWhoDroppedItApp: App {
         // Bootstrap DI : on fige l'environnement (URLs back) AVANT que toute
         // View ne soit construite. Tout @Injected qui résoudra plus tard
         // utilisera ces valeurs.
-        Container.shared.bootstrap(env: .dev)
+        Container.shared.bootstrap(env: .resolved)
         #if DEBUG
         Atlantis.start(hostName: "macbookpropol-2.local.")
         #endif
