@@ -6,13 +6,37 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		E2C070B22FC6594600F8A693 /* Core in Frameworks */ = {isa = PBXBuildFile; productRef = E2C070B12FC6594600F8A693 /* Core */; };
+		E2C070B42FC6594600F8A693 /* DI in Frameworks */ = {isa = PBXBuildFile; productRef = E2C070B32FC6594600F8A693 /* DI */; };
+		E2C070B62FC6594600F8A693 /* DesignSystem in Frameworks */ = {isa = PBXBuildFile; productRef = E2C070B52FC6594600F8A693 /* DesignSystem */; };
+		E2C070B82FC6594600F8A693 /* FeatureGame in Frameworks */ = {isa = PBXBuildFile; productRef = E2C070B72FC6594600F8A693 /* FeatureGame */; };
+		E2C070BA2FC6594600F8A693 /* FeatureHome in Frameworks */ = {isa = PBXBuildFile; productRef = E2C070B92FC6594600F8A693 /* FeatureHome */; };
+		E2C070BE2FC6594600F8A693 /* FeatureRoom in Frameworks */ = {isa = PBXBuildFile; productRef = E2C070BD2FC6594600F8A693 /* FeatureRoom */; };
+		E2C070C02FC6594600F8A693 /* Networking in Frameworks */ = {isa = PBXBuildFile; productRef = E2C070BF2FC6594600F8A693 /* Networking */; };
+		E2C070C32FCE371B00F8A693 /* Atlantis in Frameworks */ = {isa = PBXBuildFile; productRef = E2C070C22FCE371B00F8A693 /* Atlantis */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		E2C070942FC64FC400F8A693 /* iOSWhoDroppedIt.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = iOSWhoDroppedIt.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		E2C070C52FCE373B00F8A693 /* Exceptions for "iOSWhoDroppedIt" folder in "iOSWhoDroppedIt" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = E2C070932FC64FC400F8A693 /* iOSWhoDroppedIt */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		E2C070962FC64FC400F8A693 /* iOSWhoDroppedIt */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				E2C070C52FCE373B00F8A693 /* Exceptions for "iOSWhoDroppedIt" folder in "iOSWhoDroppedIt" target */,
+			);
 			path = iOSWhoDroppedIt;
 			sourceTree = "<group>";
 		};
@@ -23,6 +47,14 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E2C070C32FCE371B00F8A693 /* Atlantis in Frameworks */,
+				E2C070B62FC6594600F8A693 /* DesignSystem in Frameworks */,
+				E2C070C02FC6594600F8A693 /* Networking in Frameworks */,
+				E2C070B82FC6594600F8A693 /* FeatureGame in Frameworks */,
+				E2C070B22FC6594600F8A693 /* Core in Frameworks */,
+				E2C070BE2FC6594600F8A693 /* FeatureRoom in Frameworks */,
+				E2C070BA2FC6594600F8A693 /* FeatureHome in Frameworks */,
+				E2C070B42FC6594600F8A693 /* DI in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -65,6 +97,14 @@
 			);
 			name = iOSWhoDroppedIt;
 			packageProductDependencies = (
+				E2C070B12FC6594600F8A693 /* Core */,
+				E2C070B32FC6594600F8A693 /* DI */,
+				E2C070B52FC6594600F8A693 /* DesignSystem */,
+				E2C070B72FC6594600F8A693 /* FeatureGame */,
+				E2C070B92FC6594600F8A693 /* FeatureHome */,
+				E2C070BD2FC6594600F8A693 /* FeatureRoom */,
+				E2C070BF2FC6594600F8A693 /* Networking */,
+				E2C070C22FCE371B00F8A693 /* Atlantis */,
 			);
 			productName = iOSWhoDroppedIt;
 			productReference = E2C070942FC64FC400F8A693 /* iOSWhoDroppedIt.app */;
@@ -94,6 +134,10 @@
 			);
 			mainGroup = E2C0708B2FC64FC400F8A693;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				E2C070B02FC6594600F8A693 /* XCLocalSwiftPackageReference "Modules" */,
+				E2C070C12FCE371B00F8A693 /* XCRemoteSwiftPackageReference "atlantis" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = E2C070952FC64FC400F8A693 /* Products */;
 			projectDirPath = "";
@@ -256,11 +300,13 @@
 				DEVELOPMENT_TEAM = 3ZD277H8K2;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = iOSWhoDroppedIt/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -269,12 +315,16 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.paulvayssier.iOSWhoDroppedIt;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -288,11 +338,13 @@
 				DEVELOPMENT_TEAM = 3ZD277H8K2;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = iOSWhoDroppedIt/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -301,12 +353,16 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.paulvayssier.iOSWhoDroppedIt;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
@@ -332,6 +388,60 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		E2C070B02FC6594600F8A693 /* XCLocalSwiftPackageReference "Modules" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Modules;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		E2C070C12FCE371B00F8A693 /* XCRemoteSwiftPackageReference "atlantis" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/ProxymanApp/atlantis";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.36.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		E2C070B12FC6594600F8A693 /* Core */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Core;
+		};
+		E2C070B32FC6594600F8A693 /* DI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DI;
+		};
+		E2C070B52FC6594600F8A693 /* DesignSystem */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DesignSystem;
+		};
+		E2C070B72FC6594600F8A693 /* FeatureGame */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FeatureGame;
+		};
+		E2C070B92FC6594600F8A693 /* FeatureHome */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FeatureHome;
+		};
+		E2C070BD2FC6594600F8A693 /* FeatureRoom */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FeatureRoom;
+		};
+		E2C070BF2FC6594600F8A693 /* Networking */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Networking;
+		};
+		E2C070C22FCE371B00F8A693 /* Atlantis */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E2C070C12FCE371B00F8A693 /* XCRemoteSwiftPackageReference "atlantis" */;
+			productName = Atlantis;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = E2C0708C2FC64FC400F8A693 /* Project object */;
 }
