@@ -15,6 +15,7 @@
 		E2C070BE2FC6594600F8A693 /* FeatureRoom in Frameworks */ = {isa = PBXBuildFile; productRef = E2C070BD2FC6594600F8A693 /* FeatureRoom */; };
 		E2C070C02FC6594600F8A693 /* Networking in Frameworks */ = {isa = PBXBuildFile; productRef = E2C070BF2FC6594600F8A693 /* Networking */; };
 		E2C070C32FCE371B00F8A693 /* Atlantis in Frameworks */ = {isa = PBXBuildFile; productRef = E2C070C22FCE371B00F8A693 /* Atlantis */; };
+		EB4B976ACEC1AF4BA88EDD3F /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = 4458EF13F39C88EA736A9E5C /* FirebaseCrashlytics */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -48,6 +49,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				E2C070C32FCE371B00F8A693 /* Atlantis in Frameworks */,
+				EB4B976ACEC1AF4BA88EDD3F /* FirebaseCrashlytics in Frameworks */,
 				E2C070B62FC6594600F8A693 /* DesignSystem in Frameworks */,
 				E2C070C02FC6594600F8A693 /* Networking in Frameworks */,
 				E2C070B82FC6594600F8A693 /* FeatureGame in Frameworks */,
@@ -105,6 +107,7 @@
 				E2C070BD2FC6594600F8A693 /* FeatureRoom */,
 				E2C070BF2FC6594600F8A693 /* Networking */,
 				E2C070C22FCE371B00F8A693 /* Atlantis */,
+				4458EF13F39C88EA736A9E5C /* FirebaseCrashlytics */,
 			);
 			productName = iOSWhoDroppedIt;
 			productReference = E2C070942FC64FC400F8A693 /* iOSWhoDroppedIt.app */;
@@ -137,6 +140,7 @@
 			packageReferences = (
 				E2C070B02FC6594600F8A693 /* XCLocalSwiftPackageReference "Modules" */,
 				E2C070C12FCE371B00F8A693 /* XCRemoteSwiftPackageReference "atlantis" */,
+				5617AD0370B9BCC9FDFED559 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = E2C070952FC64FC400F8A693 /* Products */;
@@ -405,6 +409,14 @@
 				minimumVersion = 1.36.0;
 			};
 		};
+		5617AD0370B9BCC9FDFED559 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.16.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -440,6 +452,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = E2C070C12FCE371B00F8A693 /* XCRemoteSwiftPackageReference "atlantis" */;
 			productName = Atlantis;
+		};
+		4458EF13F39C88EA736A9E5C /* FirebaseCrashlytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5617AD0370B9BCC9FDFED559 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCrashlytics;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
