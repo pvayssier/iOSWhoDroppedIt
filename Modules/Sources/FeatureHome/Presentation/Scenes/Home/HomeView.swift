@@ -6,6 +6,7 @@ public struct HomeView: View {
     let coordinator: HomeCoordinator
 
     @State private var showsNicknameSheet: Bool = false
+    @State private var showsRulesSheet: Bool = false
 
     public init(viewModel: HomeViewModel, coordinator: HomeCoordinator) {
         self.viewModel = viewModel
@@ -48,6 +49,9 @@ public struct HomeView: View {
         .sheet(isPresented: $showsNicknameSheet) {
             HomeNicknameSheet(viewModel: viewModel)
                 .presentationDetents([.height(280)])
+        }
+        .sheet(isPresented: $showsRulesSheet) {
+            RulesView()
         }
     }
 
@@ -128,7 +132,7 @@ public struct HomeView: View {
             }
 
             // Règles (ghost)
-            Button { /* TODO: open rules */ } label: {
+            Button { showsRulesSheet = true } label: {
                 HStack(spacing: DSSpacing.s) {
                     Image(systemName: "questionmark.circle")
                         .font(.system(size: 18, weight: .semibold))
