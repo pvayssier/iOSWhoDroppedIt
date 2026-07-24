@@ -4,12 +4,16 @@
 //
 
 import SwiftUI
+import DesignSystem
 import FeatureHome
 import FeatureRoom
 import FeatureGame
 
 struct RootView: View {
     @Bindable var coordinator: AppCoordinator
+
+    /// Override du thème système choisi par l'utilisateur (Système/Clair/Sombre).
+    @AppStorage(AppTheme.storageKey) private var theme: AppTheme = .system
 
     var body: some View {
         Group {
@@ -56,5 +60,6 @@ struct RootView: View {
             }
         }
         .animation(.easeInOut, value: coordinator.currentScreen)
+        .preferredColorScheme(theme.colorScheme)
     }
 }
