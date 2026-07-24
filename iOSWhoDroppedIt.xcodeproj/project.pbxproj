@@ -19,16 +19,16 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		E2C070942FC64FC400F8A693 /* iOSWhoDroppedIt.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = iOSWhoDroppedIt.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E2C070942FC64FC400F8A693 /* WhoDroppedIt.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WhoDroppedIt.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		E2C070C52FCE373B00F8A693 /* Exceptions for "iOSWhoDroppedIt" folder in "iOSWhoDroppedIt" target */ = {
+		E2C070C52FCE373B00F8A693 /* Exceptions for "iOSWhoDroppedIt" folder in "WhoDroppedIt" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
 			);
-			target = E2C070932FC64FC400F8A693 /* iOSWhoDroppedIt */;
+			target = E2C070932FC64FC400F8A693 /* WhoDroppedIt */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -36,7 +36,7 @@
 		E2C070962FC64FC400F8A693 /* iOSWhoDroppedIt */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				E2C070C52FCE373B00F8A693 /* Exceptions for "iOSWhoDroppedIt" folder in "iOSWhoDroppedIt" target */,
+				E2C070C52FCE373B00F8A693 /* Exceptions for "iOSWhoDroppedIt" folder in "WhoDroppedIt" target */,
 			);
 			path = iOSWhoDroppedIt;
 			sourceTree = "<group>";
@@ -74,7 +74,7 @@
 		E2C070952FC64FC400F8A693 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				E2C070942FC64FC400F8A693 /* iOSWhoDroppedIt.app */,
+				E2C070942FC64FC400F8A693 /* WhoDroppedIt.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -82,9 +82,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		E2C070932FC64FC400F8A693 /* iOSWhoDroppedIt */ = {
+		E2C070932FC64FC400F8A693 /* WhoDroppedIt */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = E2C0709F2FC64FC600F8A693 /* Build configuration list for PBXNativeTarget "iOSWhoDroppedIt" */;
+			buildConfigurationList = E2C0709F2FC64FC600F8A693 /* Build configuration list for PBXNativeTarget "WhoDroppedIt" */;
 			buildPhases = (
 				E2C070902FC64FC400F8A693 /* Sources */,
 				E2C070912FC64FC400F8A693 /* Frameworks */,
@@ -97,7 +97,7 @@
 			fileSystemSynchronizedGroups = (
 				E2C070962FC64FC400F8A693 /* iOSWhoDroppedIt */,
 			);
-			name = iOSWhoDroppedIt;
+			name = WhoDroppedIt;
 			packageProductDependencies = (
 				E2C070B12FC6594600F8A693 /* Core */,
 				E2C070B32FC6594600F8A693 /* DI */,
@@ -110,7 +110,7 @@
 				4458EF13F39C88EA736A9E5C /* FirebaseCrashlytics */,
 			);
 			productName = iOSWhoDroppedIt;
-			productReference = E2C070942FC64FC400F8A693 /* iOSWhoDroppedIt.app */;
+			productReference = E2C070942FC64FC400F8A693 /* WhoDroppedIt.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -147,7 +147,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				E2C070932FC64FC400F8A693 /* iOSWhoDroppedIt */,
+				E2C070932FC64FC400F8A693 /* WhoDroppedIt */,
 			);
 		};
 /* End PBXProject section */
@@ -305,6 +305,8 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = iOSWhoDroppedIt/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = WhoDroppedIt;
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Atlantis would use Bonjour Service to discover Proxyman app from your local network. Atlantis uses it to transfer the data from your iOS app to Proxyman macOS for debugging purposes.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -316,7 +318,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.paulvayssier.iOSWhoDroppedIt;
+				PRODUCT_BUNDLE_IDENTIFIER = com.paulvayssier.WhoDroppedIt;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -343,6 +345,8 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = iOSWhoDroppedIt/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = WhoDroppedIt;
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Atlantis would use Bonjour Service to discover Proxyman app from your local network. Atlantis uses it to transfer the data from your iOS app to Proxyman macOS for debugging purposes.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -354,7 +358,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.paulvayssier.iOSWhoDroppedIt;
+				PRODUCT_BUNDLE_IDENTIFIER = com.paulvayssier.WhoDroppedIt;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -382,7 +386,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		E2C0709F2FC64FC600F8A693 /* Build configuration list for PBXNativeTarget "iOSWhoDroppedIt" */ = {
+		E2C0709F2FC64FC600F8A693 /* Build configuration list for PBXNativeTarget "WhoDroppedIt" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				E2C070A02FC64FC600F8A693 /* Debug */,
@@ -401,14 +405,6 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		E2C070C12FCE371B00F8A693 /* XCRemoteSwiftPackageReference "atlantis" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/ProxymanApp/atlantis";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 1.36.0;
-			};
-		};
 		5617AD0370B9BCC9FDFED559 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
@@ -417,9 +413,22 @@
 				minimumVersion = 12.16.0;
 			};
 		};
+		E2C070C12FCE371B00F8A693 /* XCRemoteSwiftPackageReference "atlantis" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/ProxymanApp/atlantis";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.36.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		4458EF13F39C88EA736A9E5C /* FirebaseCrashlytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5617AD0370B9BCC9FDFED559 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCrashlytics;
+		};
 		E2C070B12FC6594600F8A693 /* Core */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = Core;
@@ -452,11 +461,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = E2C070C12FCE371B00F8A693 /* XCRemoteSwiftPackageReference "atlantis" */;
 			productName = Atlantis;
-		};
-		4458EF13F39C88EA736A9E5C /* FirebaseCrashlytics */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 5617AD0370B9BCC9FDFED559 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseCrashlytics;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

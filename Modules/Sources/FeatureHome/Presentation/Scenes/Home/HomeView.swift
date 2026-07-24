@@ -55,12 +55,13 @@ public struct HomeView: View {
         }
     }
 
-    /// La sheet profil accueille un toggle Dev/Prod en DEBUG → un peu plus haute.
+    /// La sheet profil accueille le sélecteur de thème (+ un toggle Dev/Prod en
+    /// DEBUG) → hauteur ajustée en conséquence.
     private var nicknameSheetDetents: Set<PresentationDetent> {
         #if DEBUG
-        [.height(420)]
+        [.height(500)]
         #else
-        [.height(280)]
+        [.height(360)]
         #endif
     }
 
