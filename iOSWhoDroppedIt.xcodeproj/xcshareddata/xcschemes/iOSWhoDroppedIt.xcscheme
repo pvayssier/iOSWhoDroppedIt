@@ -15,8 +15,8 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "E2C070932FC64FC400F8A693"
-               BuildableName = "iOSWhoDroppedIt.app"
-               BlueprintName = "iOSWhoDroppedIt"
+               BuildableName = "WhoDroppedIt.app"
+               BlueprintName = "WhoDroppedIt"
                ReferencedContainer = "container:iOSWhoDroppedIt.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
@@ -31,7 +31,7 @@
       </Testables>
    </TestAction>
    <LaunchAction
-      buildConfiguration = "Debug"
+      buildConfiguration = "Release"
       selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
       selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
       launchStyle = "0"
@@ -45,8 +45,8 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "E2C070932FC64FC400F8A693"
-            BuildableName = "iOSWhoDroppedIt.app"
-            BlueprintName = "iOSWhoDroppedIt"
+            BuildableName = "WhoDroppedIt.app"
+            BlueprintName = "WhoDroppedIt"
             ReferencedContainer = "container:iOSWhoDroppedIt.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
@@ -62,8 +62,8 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "E2C070932FC64FC400F8A693"
-            BuildableName = "iOSWhoDroppedIt.app"
-            BlueprintName = "iOSWhoDroppedIt"
+            BuildableName = "WhoDroppedIt.app"
+            BlueprintName = "WhoDroppedIt"
             ReferencedContainer = "container:iOSWhoDroppedIt.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
