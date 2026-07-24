@@ -14,7 +14,7 @@ sur simulateur iOS, sans signature de code.
   ```bash
   cd Modules
   xcodebuild test \
-    -scheme CoreTests \
+    -scheme AllTests \
     -destination "id=<simulateur>" \
     CODE_SIGNING_ALLOWED=NO | xcbeautify
   ```
@@ -32,7 +32,7 @@ Ou directement (même commande que la CI) :
 
 ```bash
 cd Modules
-xcodebuild test -scheme CoreTests \
+xcodebuild test -scheme AllTests \
   -destination 'platform=iOS Simulator,name=iPhone 17,OS=latest' \
   CODE_SIGNING_ALLOWED=NO
 ```
@@ -45,23 +45,39 @@ xcodebuild test -scheme CoreTests \
 Les tests sont dans le **package SPM** (`Modules/`), pas dans un target de test
 au niveau de l'app. Ils utilisent **Swift Testing** (`@Test`, `#expect`).
 
-- Test existant : [`Modules/Tests/CoreTests/AppErrorTests.swift`](Modules/Tests/CoreTests/AppErrorTests.swift)
-- Scheme partagé dédié : `CoreTests`
-  (`Modules/.swiftpm/xcode/xcshareddata/xcschemes/CoreTests.xcscheme`) — il build
-  uniquement `Core` + `CoreTests`, ce qui évite de compiler l'app et les cibles
-  `Previews`.
+- **Un target de test par module** : `CoreTests`, `NetworkingTests`, `DITests`,
+  `FeatureHomeTests`, `FeatureRoomTests`, `FeatureGameTests`, `FeatureMusicKitTests`
+  (sous `Modules/Tests/<Module>Tests/`). Chacun fait `@testable import <Module>`.
+- **Scheme partagé agrégateur** : `AllTests`
+  (`Modules/.swiftpm/xcode/xcshareddata/xcschemes/AllTests.xcscheme`) — build +
+  test de tous les targets ci-dessus, **sans** compiler l'app ni les cibles
+  `Previews`. C'est lui que la CI et `scripts/test.sh` utilisent.
+- On évite `swift test` : il compilerait tout le graphe, y compris les cibles
+  `Previews` (cassées, cf. dernière section) → passer par le scheme.
+
+Couverture actuelle : logique métier de chaque module — mappers/entités/use cases
+(`FeatureRoom`), ViewModels avec dépendances Factory mockées (Lobby, Prep, Search,
+Game, Reveal, Recap), validations (`HomeViewModel`), client HTTP (construction de
+requête + mapping `AppError` via un `URLProtocol` stub), sélection d'environnement
+dev/prod (`DI`). `DesignSystem` n'a pas de target de test : purement UI, aucun métier.
+
+### Mocks & injection
+
+Les ViewModels résolvent leurs dépendances via **Factory** (`@Injected`). En test,
+on enregistre un mock **avant** d'instancier la VM :
+`Container.shared.roomRepository.register { MockRoomRepository() }`
+(cf. helpers `TestContainer` dans les dossiers `Support/`). Les mocks sont écrits
+à la main — pas de lib de mock.
 
 ### Ajouter des tests
 
-- Dans un module **existant** (ex. Core) : ajoute un fichier dans
-  `Modules/Tests/CoreTests/`. Rien d'autre à faire, la CI les prendra.
+- Dans un module **existant** : ajoute un fichier dans `Modules/Tests/<Module>Tests/`.
+  Rien d'autre — le target et le scheme `AllTests` les prennent automatiquement.
 - Dans un **nouveau** module : ajoute un `.testTarget(...)` dans
   `Modules/Package.swift`, crée le dossier `Modules/Tests/<Module>Tests/`, puis
-  ajoute la cible à l'action *Test* du scheme `CoreTests` (via Xcode : *Product →
-  Scheme → Edit Scheme → Test*, coche la cible), et committe le `.xcscheme`.
-
-> Le target `FeatureHomeTests` a été retiré de `Package.swift` car son dossier
-> n'existait pas (il cassait `xcodebuild test`). Recrée-le de cette façon si besoin.
+  ajoute la cible aux actions *Build* **et** *Test* du scheme `AllTests`
+  (éditer `AllTests.xcscheme` ou via Xcode : *Product → Scheme → Edit Scheme*),
+  et committe le `.xcscheme`.
 
 ## Firebase Crashlytics
 

@@ -48,11 +48,20 @@ public struct HomeView: View {
         }
         .sheet(isPresented: $showsNicknameSheet) {
             HomeNicknameSheet(viewModel: viewModel)
-                .presentationDetents([.height(280)])
+                .presentationDetents(nicknameSheetDetents)
         }
         .sheet(isPresented: $showsRulesSheet) {
             RulesView()
         }
+    }
+
+    /// La sheet profil accueille un toggle Dev/Prod en DEBUG → un peu plus haute.
+    private var nicknameSheetDetents: Set<PresentationDetent> {
+        #if DEBUG
+        [.height(420)]
+        #else
+        [.height(280)]
+        #endif
     }
 
     // MARK: - Inline sections (trop courtes pour mériter un Component)

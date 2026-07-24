@@ -30,7 +30,7 @@ fi
 
 echo "Simulateur : $UDID"
 xcodebuild test \
-  -scheme CoreTests \
+  -scheme AllTests \
   -destination "id=$UDID" \
   CODE_SIGNING_ALLOWED=NO \
   | { command -v xcbeautify >/dev/null 2>&1 && xcbeautify || cat; }

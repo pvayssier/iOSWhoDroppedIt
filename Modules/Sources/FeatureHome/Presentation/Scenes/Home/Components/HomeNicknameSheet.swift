@@ -1,5 +1,6 @@
 import SwiftUI
 import DesignSystem
+import DI
 
 /// Sheet d'édition du pseudo, présentée depuis HomeView.
 /// Tant qu'on n'a pas d'auth, c'est le seul moyen de changer son pseudo.
@@ -16,6 +17,10 @@ struct HomeNicknameSheet: View {
 
             DSField("Pseudo", text: $viewModel.nickname, placeholder: "djnight_42")
 
+            #if DEBUG
+            debugBackendToggle
+            #endif
+
             Spacer()
 
             DSPrimaryButton("Valider") { dismiss() }
@@ -23,4 +28,36 @@ struct HomeNicknameSheet: View {
         .padding(DSSpacing.l)
         .background(DSColors.background)
     }
+
+    #if DEBUG
+    /// Bascule dev (localhost) / prod (cloud) — visible en DEBUG uniquement.
+    /// Prend effet au prochain lancement (l'env est figé au bootstrap).
+    @State private var useProduction: Bool = DebugBackend.useProduction
+
+    private var debugBackendToggle: some View {
+        VStack(alignment: .leading, spacing: DSSpacing.xs) {
+            DSEyebrow("Debug · Backend")
+            Toggle(isOn: $useProduction) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(useProduction ? "Prod (cloud)" : "Dev (localhost)")
+                        .font(DSTypography.displayBody)
+                        .foregroundStyle(DSColors.text)
+                    Text("Effet au prochain lancement")
+                        .font(DSTypography.bodyMicro)
+                        .foregroundStyle(DSColors.textMuted)
+                }
+            }
+            .tint(DSColors.primary)
+            .onChange(of: useProduction) { _, newValue in
+                DebugBackend.useProduction = newValue
+            }
+        }
+        .padding(DSSpacing.m)
+        .background(DSColors.surface, in: RoundedRectangle(cornerRadius: DSRadius.card))
+        .overlay(
+            RoundedRectangle(cornerRadius: DSRadius.card)
+                .stroke(DSColors.stroke, lineWidth: 1)
+        )
+    }
+    #endif
 }

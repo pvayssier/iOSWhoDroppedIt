@@ -63,6 +63,11 @@ let package = Package(
             ],
             path: "Sources/Networking"
         ),
+        .testTarget(
+            name: "NetworkingTests",
+            dependencies: ["Networking", "Core"],
+            path: "Tests/NetworkingTests"
+        ),
 
         // MARK: - DI
 
@@ -74,6 +79,11 @@ let package = Package(
                 .product(name: "Factory", package: "Factory"),
             ],
             path: "Sources/DI"
+        ),
+        .testTarget(
+            name: "DITests",
+            dependencies: ["DI", "Core", "Networking"],
+            path: "Tests/DITests"
         ),
 
         // MARK: - Features
@@ -89,6 +99,14 @@ let package = Package(
             // Previews/ est physiquement nesté ici mais compilé par
             // FeatureHomePreviews uniquement.
             exclude: ["Previews"]
+        ),
+        .testTarget(
+            name: "FeatureHomeTests",
+            dependencies: [
+                "FeatureHome",
+                .product(name: "Factory", package: "Factory"),
+            ],
+            path: "Tests/FeatureHomeTests"
         ),
         .target(
             name: "FeatureHomePreviews",
@@ -108,6 +126,14 @@ let package = Package(
             ],
             path: "Sources/FeatureRoom",
             exclude: ["Previews"]
+        ),
+        .testTarget(
+            name: "FeatureRoomTests",
+            dependencies: [
+                "FeatureRoom", "Core",
+                .product(name: "Factory", package: "Factory"),
+            ],
+            path: "Tests/FeatureRoomTests"
         ),
         .target(
             name: "FeatureRoomPreviews",
@@ -130,6 +156,14 @@ let package = Package(
             path: "Sources/FeatureGame",
             exclude: ["Previews"]
         ),
+        .testTarget(
+            name: "FeatureGameTests",
+            dependencies: [
+                "FeatureGame", "FeatureRoom", "Core",
+                .product(name: "Factory", package: "Factory"),
+            ],
+            path: "Tests/FeatureGameTests"
+        ),
         .target(
             name: "FeatureGamePreviews",
             dependencies: [
@@ -147,6 +181,14 @@ let package = Package(
                 .product(name: "Factory", package: "Factory"),
             ],
             path: "Sources/FeatureMusicKit"
+        ),
+        .testTarget(
+            name: "FeatureMusicKitTests",
+            dependencies: [
+                "FeatureMusicKit", "Core",
+                .product(name: "Factory", package: "Factory"),
+            ],
+            path: "Tests/FeatureMusicKitTests"
         ),
     ]
 )
