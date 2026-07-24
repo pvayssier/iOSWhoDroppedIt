@@ -8,6 +8,9 @@ struct HomeNicknameSheet: View {
     @Bindable var viewModel: HomeViewModel
     @Environment(\.dismiss) private var dismiss
 
+    /// Override du thème (Système/Clair/Sombre) — partagé avec RootView via AppStorage.
+    @AppStorage(AppTheme.storageKey) private var theme: AppTheme = .system
+
     var body: some View {
         VStack(alignment: .leading, spacing: DSSpacing.l) {
             DSEyebrow("Ton pseudo")
@@ -16,6 +19,8 @@ struct HomeNicknameSheet: View {
                 .foregroundStyle(DSColors.text)
 
             DSField("Pseudo", text: $viewModel.nickname, placeholder: "djnight_42")
+
+            themePicker
 
             #if DEBUG
             debugBackendToggle
@@ -27,6 +32,19 @@ struct HomeNicknameSheet: View {
         }
         .padding(DSSpacing.l)
         .background(DSColors.background)
+    }
+
+    /// Sélecteur de thème — override immédiat du réglage système.
+    private var themePicker: some View {
+        VStack(alignment: .leading, spacing: DSSpacing.xs) {
+            DSEyebrow("Thème")
+            Picker("Thème", selection: $theme) {
+                ForEach(AppTheme.allCases) { option in
+                    Label(option.label, systemImage: option.icon).tag(option)
+                }
+            }
+            .pickerStyle(.segmented)
+        }
     }
 
     #if DEBUG

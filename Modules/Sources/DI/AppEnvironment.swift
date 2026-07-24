@@ -20,11 +20,10 @@ public struct AppEnvironment: Sendable {
         socketBaseURL: URL(string: "http://localhost:3000")!
     )
 
-    /// Environnement de production — backend cloud.
-    /// ⚠️ Remplace l'URL ci-dessous par ta vraie URL de prod.
+    /// Environnement de production — backend cloud hébergé sur Fly.io.
     public static let prod = AppEnvironment(
-        apiBaseURL: URL(string: "https://api.whodroppedit.app")!,
-        socketBaseURL: URL(string: "https://api.whodroppedit.app")!
+        apiBaseURL: URL(string: "https://whodroppedit.fly.dev")!,
+        socketBaseURL: URL(string: "https://whodroppedit.fly.dev")!
     )
 
     /// Environnement résolu au démarrage (appelé par le bootstrap DI).
