@@ -39,6 +39,31 @@ enum RoomMapper {
         )
     }
 
+    /// Traduit les codes d'erreur du serveur en message affichable.
+    /// Le code brut est conservé en dernier recours (nouveau code non mappé).
+    static func errorMessage(for reason: String) -> String {
+        switch reason {
+        case "TRACK_ALREADY_TAKEN":
+            return "Cette musique a déjà été choisie par un joueur."
+        case "MAX_TRACKS_REACHED":
+            return "Tu as atteint ta limite de musiques."
+        case "NO_PLAYABLE_PREVIEW":
+            return "Aucun extrait jouable pour ce titre."
+        case "ALREADY_IN_ROOM":
+            return "Tu es déjà dans une partie."
+        default:
+            return reason
+        }
+    }
+
+    /// Aplatit les identités prises en une liste de clés comparables.
+    /// On retient les deux formes (id provider ET ISRC) car selon le provider
+    /// le résultat de recherche n'expose que l'une des deux.
+    static func takenKeys(_ dtos: [TakenTrackDTO]?) -> [String]? {
+        guard let dtos else { return nil }
+        return dtos.flatMap { [$0.trackId, $0.providerTrackId, $0.isrc].compactMap { $0 } }
+    }
+
     /// Map d'un NormalizedTrackDTO (venant de `room:myTracks`) vers un Track domain.
     /// Retourne nil si le previewURL est invalide.
     static func map(_ dto: NormalizedTrackDTO) -> Track? {
@@ -62,6 +87,7 @@ enum TrackIngestionMapper {
         AddTrackPayloadDTO(
             code: code,
             track: TrackIngestionDTO(
+                providerTrackId: payload.providerTrackId,
                 isrc: payload.isrc,
                 title: payload.title,
                 artist: payload.artist,

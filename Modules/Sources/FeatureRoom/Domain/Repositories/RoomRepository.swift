@@ -44,7 +44,11 @@ public protocol RoomRepository: AnyObject {
 
 /// Payload d'ajout — accepte les champs minimum pour que le back résolve un previewUrl.
 public struct TrackIngestionPayload: Sendable, Equatable {
-    public let isrc: String
+    /// Id de la track chez son provider (ex. `deezer:3135556`). C'est la clé
+    /// d'unicité dans la room : le `/search` Deezer ne renvoyant pas d'ISRC,
+    /// c'est souvent la seule identité disponible.
+    public let providerTrackId: String?
+    public let isrc: String?
     public let title: String
     public let artist: String
     public let albumCoverURL: URL?
@@ -53,7 +57,8 @@ public struct TrackIngestionPayload: Sendable, Equatable {
     public let provider: MusicProvider
 
     public init(
-        isrc: String,
+        providerTrackId: String?,
+        isrc: String?,
         title: String,
         artist: String,
         albumCoverURL: URL?,
@@ -61,6 +66,7 @@ public struct TrackIngestionPayload: Sendable, Equatable {
         durationSec: Int?,
         provider: MusicProvider
     ) {
+        self.providerTrackId = providerTrackId
         self.isrc = isrc
         self.title = title
         self.artist = artist

@@ -27,6 +27,11 @@ public final class RoomSession {
     /// (sender-only) — jamais partagé avec les autres joueurs (anti-spoil).
     public internal(set) var myTracks: [Track] = []
 
+    /// Identités (id provider + ISRC) des tracks déjà choisies dans la room,
+    /// TOUS joueurs confondus. Le serveur ne dit jamais QUI a pris quoi : on
+    /// s'en sert uniquement pour griser la recherche.
+    public internal(set) var takenTrackKeys: Set<String> = []
+
     // MARK: - Round state (vote phase)
 
     public internal(set) var isLocalDropper: Bool = false
@@ -62,6 +67,32 @@ public final class RoomSession {
     public func setMaxTracksPerPlayer(_ max: Int) { self.maxTracksPerPlayer = max }
     public func setMyTracks(_ tracks: [Track]) { self.myTracks = tracks }
 
+    // MARK: - Tracks déjà prises
+
+    /// Remplace l'ensemble des identités prises (le serveur envoie un snapshot
+    /// complet à chaque ajout/retrait — pas de désync possible).
+    public func setTakenTrackKeys(_ keys: [String]) {
+        self.takenTrackKeys = Set(keys.compactMap(Self.normalizedKey))
+    }
+
+    /// Vrai si cette musique est déjà prise par quelqu'un dans la room.
+    /// On teste les deux identités : l'id provider (toujours là) et l'ISRC
+    /// (absent des résultats Deezer, mais décisif en cross-provider).
+    public func isTrackTaken(_ track: Track) -> Bool {
+        if let id = Self.normalizedKey(track.id), takenTrackKeys.contains(id) { return true }
+        if let isrc = track.isrc.flatMap(Self.normalizedKey), takenTrackKeys.contains(isrc) {
+            return true
+        }
+        return false
+    }
+
+    /// Comparaison insensible à la casse et aux espaces ; nil pour une clé vide
+    /// (sinon deux tracks sans ISRC se compareraient égales).
+    static func normalizedKey(_ raw: String) -> String? {
+        let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
+        return trimmed.isEmpty ? nil : trimmed
+    }
+
     /// Met à jour le flag isReady d'un player dans la Room.
     public func setPlayerReady(socketId: String, isReady: Bool) {
         guard let current = room else { return }
@@ -92,6 +123,7 @@ public final class RoomSession {
         finalScores = nil
         maxTracksPerPlayer = 3
         myTracks = []
+        takenTrackKeys = []
     }
 }
 

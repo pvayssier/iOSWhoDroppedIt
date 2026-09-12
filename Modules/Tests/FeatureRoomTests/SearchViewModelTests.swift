@@ -109,4 +109,78 @@ struct SearchViewModelTests {
         #expect(ok == false)
         #expect(room.addedTracks.isEmpty)
     }
+
+    @Test("confirmSelection envoie l'id provider ET l'ISRC comme identité")
+    func confirmSelectionSendsIdentity() async {
+        let music = MockMusicSearchRepository()
+        music.stubbedResults = [track("1")]
+        let room = MockRoomRepository()
+        let vm = makeVM(music: music, room: room)
+
+        vm.query = "daft"
+        await waitUntil { !vm.results.isEmpty }
+        vm.toggleSelection("1")
+        _ = await vm.confirmSelection()
+
+        #expect(room.addedTracks.first?.payload.providerTrackId == "1")
+        #expect(room.addedTracks.first?.payload.isrc == "ISRC1")
+    }
+
+    // MARK: - Tracks déjà prises
+
+    @Test("Une track prise par un autre joueur est signalée et non sélectionnable")
+    func takenTrackIsNotSelectable() async {
+        let music = MockMusicSearchRepository()
+        music.stubbedResults = [track("1"), track("2")]
+        let room = MockRoomRepository()
+        room.session.setTakenTrackKeys(["1"])   // id provider de track("1")
+        let vm = makeVM(music: music, room: room)
+
+        vm.query = "daft"
+        await waitUntil { !vm.results.isEmpty }
+
+        #expect(vm.isTaken(vm.results[0]) == true)
+        #expect(vm.isTaken(vm.results[1]) == false)
+
+        vm.toggleSelection("1")
+        #expect(vm.selectedTrackId == nil)      // refusée
+
+        vm.toggleSelection("2")
+        #expect(vm.selectedTrackId == "2")      // libre → OK
+    }
+
+    @Test("Le match se fait aussi par ISRC (même œuvre, autre provider)")
+    func takenMatchesByIsrc() async {
+        let music = MockMusicSearchRepository()
+        music.stubbedResults = [track("1")]
+        let room = MockRoomRepository()
+        room.session.setTakenTrackKeys(["isrc1"])   // casse différente volontaire
+        let vm = makeVM(music: music, room: room)
+
+        vm.query = "daft"
+        await waitUntil { !vm.results.isEmpty }
+
+        #expect(vm.isTaken(vm.results[0]) == true)
+    }
+
+    @Test("confirmSelection refuse une track prise entre-temps")
+    func confirmSelectionRejectsRaced() async {
+        let music = MockMusicSearchRepository()
+        music.stubbedResults = [track("1")]
+        let room = MockRoomRepository()
+        let vm = makeVM(music: music, room: room)
+
+        vm.query = "daft"
+        await waitUntil { !vm.results.isEmpty }
+        vm.toggleSelection("1")
+
+        // Un autre joueur prend le titre juste avant la validation.
+        room.session.setTakenTrackKeys(["1"])
+        let ok = await vm.confirmSelection()
+
+        #expect(ok == false)
+        #expect(room.addedTracks.isEmpty)
+        #expect(vm.selectedTrackId == nil)
+        #expect(vm.errorMessage != nil)
+    }
 }

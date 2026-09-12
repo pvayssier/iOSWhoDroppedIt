@@ -105,7 +105,8 @@ public struct AddTrackView: View {
                     AddTrackResultRow(
                         track: track,
                         isSelected: track.id == viewModel.selectedTrackId,
-                        hasSelection: viewModel.selectedTrackId != nil
+                        hasSelection: viewModel.selectedTrackId != nil,
+                        isTaken: viewModel.isTaken(track)
                     ) {
                         withAnimation(.easeInOut(duration: 0.25)) {
                             viewModel.toggleSelection(track.id)

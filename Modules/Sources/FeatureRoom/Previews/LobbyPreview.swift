@@ -23,7 +23,7 @@ import FeatureRoom
     let room = RoomMocks.sampleRoom(players: RoomMocks.twoPlayers)
     Container.shared.roomRepository.register {
         let mock = MockRoomRepository(initialState: .ready(room: room))
-        mock.session.trackCount = 0  // override pour voir "Lancer" disabled
+        mock.session.setTrackCount(0)  // override pour voir "Lancer" disabled
         return mock
     }
     NavigationStack {

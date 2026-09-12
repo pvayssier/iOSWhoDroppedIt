@@ -1,14 +1,17 @@
 import SwiftUI
 import DesignSystem
 
-/// Ligne de résultat — gère 3 états visuels : sélectionnée, grisée (autre sélectionnée), normale.
+/// Ligne de résultat — 4 états visuels : déjà prise (verrouillée), sélectionnée,
+/// grisée (une autre est sélectionnée), normale.
 struct AddTrackResultRow: View {
     let track: Track
     let isSelected: Bool
     let hasSelection: Bool
+    /// Déjà choisie par un joueur de la room (moi compris) → non sélectionnable.
+    let isTaken: Bool
     let onTap: () -> Void
 
-    private var isDimmed: Bool { hasSelection && !isSelected }
+    private var isDimmed: Bool { isTaken || (hasSelection && !isSelected) }
 
     var body: some View {
         Button(action: onTap) {
@@ -42,6 +45,13 @@ struct AddTrackResultRow: View {
             .opacity(isDimmed ? 0.32 : 1)
         }
         .buttonStyle(.plain)
+        .disabled(isTaken)
+        .accessibilityLabel("\(track.title), \(track.artist)")
+        .accessibilityHint(
+            isTaken
+                ? "Déjà choisie par un joueur, indisponible"
+                : (isSelected ? "Sélectionnée, appuyez pour désélectionner" : "Appuyez pour sélectionner")
+        )
     }
 
     @ViewBuilder
@@ -68,7 +78,15 @@ struct AddTrackResultRow: View {
 
     @ViewBuilder
     private var trailingBadge: some View {
-        if isSelected {
+        if isTaken {
+            Text("DÉJÀ PRIS")
+                .font(DSTypography.displayMicro)
+                .tracking(1)
+                .foregroundStyle(DSColors.textFaint)
+                .padding(.horizontal, DSSpacing.xs + 2)
+                .padding(.vertical, 6)
+                .background(DSColors.stroke.opacity(0.35), in: RoundedRectangle(cornerRadius: 10))
+        } else if isSelected {
             Text("SÉLECTIONNÉ")
                 .font(DSTypography.displayMicro)
                 .tracking(1)

@@ -115,6 +115,11 @@ public final class SocketRoomRepository: RoomRepository {
         socket.on("room:joined", as: RoomSnapshotDTO.self) { dto in
             session.room = RoomMapper.map(dto)
             session.maxTracksPerPlayer = dto.maxTracksPerPlayer ?? 3
+            // Rejoindre une room déjà en préparation : on récupère les tracks
+            // déjà prises pour ne pas les reproposer dans la recherche.
+            if let keys = RoomMapper.takenKeys(dto.takenTracks) {
+                session.setTakenTrackKeys(keys)
+            }
             session.gameState = .lobby
         }
         socket.on("room:playerJoined", as: PlayerJoinedDTO.self) { dto in
@@ -156,6 +161,7 @@ public final class SocketRoomRepository: RoomRepository {
         }
         socket.on("room:preparationStarted", as: PreparationStartedDTO.self) { dto in
             session.maxTracksPerPlayer = dto.maxTracksPerPlayer
+            session.setTakenTrackKeys(RoomMapper.takenKeys(dto.takenTracks) ?? [])
             if let current = session.room {
                 session.room = Room(
                     code: current.code,
@@ -167,11 +173,17 @@ public final class SocketRoomRepository: RoomRepository {
             }
             session.gameState = .preparing
         }
-        socket.on("room:trackAdded", as: TrackAddedDTO.self) { _ in
+        socket.on("room:trackAdded", as: TrackAddedDTO.self) { dto in
             session.trackCount += 1
+            if let keys = RoomMapper.takenKeys(dto.takenTracks) {
+                session.setTakenTrackKeys(keys)
+            }
         }
-        socket.on("room:trackRemoved", as: TrackRemovedDTO.self) { _ in
+        socket.on("room:trackRemoved", as: TrackRemovedDTO.self) { dto in
             session.trackCount = max(0, session.trackCount - 1)
+            if let keys = RoomMapper.takenKeys(dto.takenTracks) {
+                session.setTakenTrackKeys(keys)
+            }
         }
         socket.on("room:myTracks", as: MyTracksDTO.self) { dto in
             // Filtrage : ignore les tracks sans previewURL valide.
@@ -238,7 +250,7 @@ public final class SocketRoomRepository: RoomRepository {
         }
 
         socket.on("room:error", as: RoomErrorDTO.self) { dto in
-            session.lastError = dto.reason
+            session.lastError = RoomMapper.errorMessage(for: dto.reason)
         }
     }
 }
