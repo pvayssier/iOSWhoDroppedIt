@@ -41,11 +41,10 @@ public struct RevealView: View {
             .ignoresSafeArea(edges: .bottom)
         }
         .navigationBarHidden(true)
-        .onAppear {
-            withAnimation(.spring(response: 0.6, dampingFraction: 0.7).delay(0.4)) {
-                revealedFlipped = true
-            }
-        }
+        .onAppear { runFlip() }
+        // Manche suivante : la vue peut être réutilisée, on rejoue donc le
+        // retournement à chaque nouveau titre révélé.
+        .onChange(of: viewModel.reveal?.trackId) { _, _ in runFlip() }
         // Note : la transition vers Recap quand gameEnded arrive n'est PAS
         // déclenchée ici. C'est GameFeatureView qui observe
         // session.gameState == .ended et bubble up vers AppCoordinator —
@@ -54,6 +53,16 @@ public struct RevealView: View {
             Button("OK") { viewModel.clearError() }
         } message: {
             Text(viewModel.errorMessage ?? "")
+        }
+    }
+
+    /// Laisse le temps de lire « C'était X qui a drop » avant de retourner la
+    /// carte sur la pochette. `dampingFraction` haut = quasi pas de rebond,
+    /// sinon la carte repasserait sous les 180° et remontrerait la face joueur.
+    private func runFlip() {
+        revealedFlipped = false
+        withAnimation(.spring(response: 0.6, dampingFraction: 0.85).delay(0.4)) {
+            revealedFlipped = true
         }
     }
 
@@ -94,12 +103,10 @@ public struct RevealView: View {
             ForEach(Array(playersWithMeta.enumerated()), id: \.element.player.id) { _, entry in
                 if entry.isDropper {
                     RevealedCard(
+                        angle: revealedFlipped ? 180 : 0,
                         data: cardData(for: entry.player, idx: entry.idx),
-                        pointsDelta: viewModel.reveal?.deltas[entry.player.socketId] ?? 0
-                    )
-                    .rotation3DEffect(
-                        .degrees(revealedFlipped ? 360 : 0),
-                        axis: (x: 0, y: 1, z: 0)
+                        pointsDelta: viewModel.reveal?.deltas[entry.player.socketId] ?? 0,
+                        albumCoverURL: viewModel.track?.albumCoverURL
                     )
                 } else {
                     DSPlayerCard(
