@@ -7,6 +7,16 @@ struct RoomSnapshotDTO: Decodable, Sendable {
     let hostSocketId: String?
     let players: [PlayerDTO]
     let maxTracksPerPlayer: Int?
+    /// Présent quand on rejoint une room déjà en préparation.
+    let takenTracks: [TakenTrackDTO]?
+}
+
+/// Identité d'une track déjà choisie dans la room, tous joueurs confondus.
+/// Sert uniquement à griser la recherche — ne révèle jamais QUI l'a ajoutée.
+struct TakenTrackDTO: Decodable, Sendable {
+    let trackId: String
+    let providerTrackId: String?
+    let isrc: String?
 }
 
 struct PlayerDTO: Decodable, Sendable {
@@ -28,6 +38,7 @@ struct PlayerLeftDTO: Decodable, Sendable {
 
 struct TrackAddedDTO: Decodable, Sendable {
     let trackId: String
+    let takenTracks: [TakenTrackDTO]?
 }
 
 struct GameStartedDTO: Decodable, Sendable {
@@ -83,6 +94,7 @@ struct PreparationStartedDTO: Decodable, Sendable {
     let code: String
     let maxTracksPerPlayer: Int
     let players: [PlayerDTO]
+    let takenTracks: [TakenTrackDTO]?
 }
 
 struct MaxTracksUpdatedDTO: Decodable, Sendable {
@@ -91,6 +103,7 @@ struct MaxTracksUpdatedDTO: Decodable, Sendable {
 
 struct TrackRemovedDTO: Decodable, Sendable {
     let trackId: String
+    let takenTracks: [TakenTrackDTO]?
 }
 
 struct MyTracksDTO: Decodable, Sendable {
@@ -123,7 +136,8 @@ struct AddTrackPayloadDTO: Encodable, Sendable {
 }
 
 struct TrackIngestionDTO: Encodable, Sendable {
-    let isrc: String
+    let providerTrackId: String?
+    let isrc: String?
     let title: String
     let artist: String
     let albumCover: String?

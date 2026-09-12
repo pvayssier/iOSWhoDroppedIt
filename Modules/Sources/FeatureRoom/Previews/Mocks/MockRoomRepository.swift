@@ -63,9 +63,15 @@ public final class MockRoomRepository: RoomRepository {
         session.incrementTrackCount()
         // Simule le room:myTracks : ajoute une entrée factice à myTracks
         var newList = session.myTracks
+        let trackId = track.providerTrackId ?? track.isrc ?? UUID().uuidString
+        // Simule aussi le snapshot serveur : la track devient indisponible
+        // pour tout le monde dans la recherche.
+        session.setTakenTrackKeys(
+            Array(session.takenTrackKeys) + [trackId, track.isrc].compactMap { $0 }
+        )
         if let preview = track.previewURL {
             newList.append(Track(
-                id: track.isrc,
+                id: trackId,
                 title: track.title,
                 artist: track.artist,
                 albumCoverURL: track.albumCoverURL,

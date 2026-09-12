@@ -13,7 +13,8 @@ struct RoomMapperTests {
             code: "ABC123",
             hostSocketId: nil,
             players: [PlayerDTO(socketId: "s1", nickname: "Bob", score: nil, isReady: nil)],
-            maxTracksPerPlayer: nil
+            maxTracksPerPlayer: nil,
+            takenTracks: nil
         )
         let room = RoomMapper.map(dto)
 
@@ -28,7 +29,13 @@ struct RoomMapperTests {
 
     @Test("RoomSnapshot → Room conserve le status fourni")
     func mapsSnapshotWithExplicitStatus() {
-        let dto = RoomSnapshotDTO(code: "X", hostSocketId: "h", players: [], maxTracksPerPlayer: 5)
+        let dto = RoomSnapshotDTO(
+            code: "X",
+            hostSocketId: "h",
+            players: [],
+            maxTracksPerPlayer: 5,
+            takenTracks: nil
+        )
         let room = RoomMapper.map(dto, status: .playing)
         #expect(room.status == .playing)
         #expect(room.maxTracksPerPlayer == 5)
@@ -102,6 +109,7 @@ struct RoomMapperTests {
     @Test("TrackIngestionPayload → DTO aplati")
     func mapsIngestionPayload() {
         let payload = TrackIngestionPayload(
+            providerTrackId: "applemusic:42",
             isrc: "ISRC9",
             title: "Digital Love",
             artist: "Daft Punk",
