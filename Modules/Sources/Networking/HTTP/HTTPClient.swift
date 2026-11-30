@@ -54,6 +54,13 @@ public final class URLSessionHTTPClient: HTTPClient {
         let request = try buildRequest(endpoint)
         do {
             return try await session.data(for: request)
+        } catch is CancellationError {
+            throw CancellationError()
+        } catch let urlError as URLError where urlError.code == .cancelled {
+            // Annulation volontaire (debounce, vue quittée) : ce n'est PAS une
+            // panne réseau. La confondre avec `.network` faisait remonter
+            // "Connexion impossible" à chaque frappe pendant une recherche.
+            throw CancellationError()
         } catch {
             Log.network.error("Request failed for \(endpoint.path): \(error.localizedDescription)")
             throw AppError.network

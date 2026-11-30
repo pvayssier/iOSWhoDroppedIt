@@ -11,7 +11,16 @@ public final class SearchViewModel {
 
     public private(set) var results: [Track] = []
     public private(set) var isLoading: Bool = false
+
+    /// Erreur d'une action explicite de l'utilisateur (valider un son) —
+    /// affichée en alerte, car il attend un retour sur son geste.
     public private(set) var errorMessage: String?
+
+    /// Erreur de recherche — affichée **en ligne**, jamais en alerte : la
+    /// recherche se déclenche toute seule en tapant, une pop-up par frappe
+    /// ratée serait ingérable.
+    public private(set) var searchErrorMessage: String?
+
     public private(set) var isSubmittingTrack: Bool = false
 
     public var selectedTrackId: String?
@@ -33,17 +42,24 @@ public final class SearchViewModel {
 
     // MARK: - Search
 
+    /// Délai d'inactivité avant de lancer la requête. Assez long pour qu'une
+    /// frappe normale ne parte pas en requête, assez court pour ne pas donner
+    /// l'impression que l'écran est figé.
+    private static let debounce: Duration = .milliseconds(300)
+
     private func scheduleSearch() {
         searchTask?.cancel()
         let q = query.trimmingCharacters(in: .whitespaces)
         guard q.count >= 2 else {
             results = []
             isLoading = false
+            searchErrorMessage = nil
             return
         }
         isLoading = true
+        searchErrorMessage = nil
         searchTask = Task { [weak self] in
-            try? await Task.sleep(for: .milliseconds(300))
+            try? await Task.sleep(for: Self.debounce)
             guard let self, !Task.isCancelled else { return }
             await self.performSearch(query: q)
         }
@@ -55,9 +71,15 @@ public final class SearchViewModel {
             guard !Task.isCancelled else { return }
             self.results = tracks
             self.isLoading = false
+        } catch is CancellationError {
+            // L'utilisateur a retapé : une recherche plus récente est déjà en
+            // route et gère `isLoading`. Rien à signaler.
+            return
         } catch {
+            guard !Task.isCancelled else { return }
             Log.music.error("Search failed: \(error.localizedDescription)")
-            self.errorMessage = (error as? AppError)?.userMessage ?? "Recherche impossible."
+            self.searchErrorMessage = (error as? AppError)?.userMessage ?? "Recherche impossible."
+            self.results = []
             self.isLoading = false
         }
     }

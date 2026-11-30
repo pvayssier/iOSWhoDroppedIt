@@ -10,7 +10,10 @@ public struct AddTrackView: View {
         self.onConfirmed = onConfirmed
     }
 
-    private let chips = ["Hard techno", "French touch", "Hyperpop", "Latino", "Throwback"]
+    /// Raccourcis de recherche : des artistes plutôt que des genres — un nom
+    /// d'artiste renvoie des titres identifiables tout de suite, là où un genre
+    /// remontait souvent des morceaux inconnus qui cassaient le jeu.
+    private let chips = ["Daft Punk", "Billie Eilish", "The Weeknd", "AC/DC"]
 
     public var body: some View {
         ZStack {
@@ -93,12 +96,12 @@ public struct AddTrackView: View {
             ProgressView()
                 .padding(.top, DSSpacing.l)
                 .frame(maxWidth: .infinity)
+        } else if let searchError = viewModel.searchErrorMessage {
+            // En ligne et non bloquant : la recherche part toute seule en
+            // tapant, une alerte modale par échec serait insupportable.
+            emptyState(searchError)
         } else if viewModel.results.isEmpty && !viewModel.query.isEmpty {
-            Text("Aucun résultat. Essaye un autre terme.")
-                .font(DSTypography.bodySmall)
-                .foregroundStyle(DSColors.textMuted)
-                .frame(maxWidth: .infinity)
-                .padding(.top, DSSpacing.l)
+            emptyState("Aucun résultat. Essaye un autre terme.")
         } else {
             LazyVStack(spacing: 0) {
                 ForEach(viewModel.results) { track in
@@ -115,5 +118,14 @@ public struct AddTrackView: View {
                 }
             }
         }
+    }
+
+    private func emptyState(_ message: String) -> some View {
+        Text(message)
+            .font(DSTypography.bodySmall)
+            .foregroundStyle(DSColors.textMuted)
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity)
+            .padding(.top, DSSpacing.l)
     }
 }

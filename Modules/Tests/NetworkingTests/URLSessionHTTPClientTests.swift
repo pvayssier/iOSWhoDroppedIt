@@ -107,4 +107,17 @@ struct URLSessionHTTPClientTests {
             try await client.send(HTTPEndpoint(path: "rooms"))
         }
     }
+
+    /// Régression : une requête annulée (debounce de recherche, vue quittée)
+    /// était mappée sur `.network`, ce qui affichait "Connexion impossible"
+    /// à l'utilisateur alors que rien n'était cassé.
+    @Test("Une annulation lève CancellationError, pas AppError.network")
+    func cancellationIsNotANetworkFailure() async {
+        URLProtocolStub.stub = .init(error: URLError(.cancelled))
+        let client = makeClient()
+
+        await #expect(throws: CancellationError.self) {
+            try await client.send(HTTPEndpoint(path: "rooms"))
+        }
+    }
 }
