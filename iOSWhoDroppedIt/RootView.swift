@@ -15,6 +15,15 @@ struct RootView: View {
     /// Override du thème système choisi par l'utilisateur (Système/Clair/Sombre).
     @AppStorage(AppTheme.storageKey) private var theme: AppTheme = .system
 
+    /// Splash animée affichée par-dessus le contenu au lancement.
+    @State private var isBooting = true
+
+    /// L'app n'a rien à charger au démarrage (pas d'auth, le socket ne se
+    /// connecte qu'à la création/jonction d'une room). Cette durée est donc
+    /// purement perceptive : assez longue pour voir l'animation, randomisée
+    /// pour que le lancement ne paraisse pas mécaniquement identique.
+    private static let splashDuration: ClosedRange<Double> = 0.8...1.2
+
     var body: some View {
         Group {
             switch coordinator.currentScreen {
@@ -60,6 +69,16 @@ struct RootView: View {
             }
         }
         .animation(.easeInOut, value: coordinator.currentScreen)
+        .overlay {
+            if isBooting {
+                DSSplash()
+                    .transition(.opacity)
+            }
+        }
+        .task {
+            try? await Task.sleep(for: .seconds(Double.random(in: Self.splashDuration)))
+            withAnimation(.easeOut(duration: 0.35)) { isBooting = false }
+        }
         .preferredColorScheme(theme.colorScheme)
     }
 }
