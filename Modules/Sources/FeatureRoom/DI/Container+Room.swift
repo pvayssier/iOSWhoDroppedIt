@@ -16,4 +16,16 @@ public extension Container {
         }
         .singleton
     }
+
+    var createRoomUseCase: Factory<CreateRoomUseCase> {
+        self { @MainActor in
+            CreateRoomUseCaseImpl(repository: self.roomRepository())
+        }
+    }
+
+    var joinRoomUseCase: Factory<JoinRoomUseCase> {
+        self { @MainActor in
+            JoinRoomUseCaseImpl(repository: self.roomRepository())
+        }
+    }
 }

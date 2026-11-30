@@ -17,6 +17,8 @@ public final class LobbyViewModel {
     public private(set) var initError: String?
 
     @ObservationIgnored @Injected(\.roomRepository) private var repository
+    @ObservationIgnored @Injected(\.createRoomUseCase) private var createRoom
+    @ObservationIgnored @Injected(\.joinRoomUseCase) private var joinRoom
 
     // onAppear fires again when AddTrackView is popped; without this guard the lobby
     // would emit room:create / room:join a second time and strand the host in a new room.
@@ -107,14 +109,13 @@ public final class LobbyViewModel {
 
     private func performInitialAction() async {
         do {
-            await repository.connect()
             switch action {
             case .create(let nickname):
-                try await repository.createRoom(nickname: nickname)
+                try await createRoom.execute(nickname: nickname)
             case .join(let code, let nickname):
-                try await repository.joinRoom(code: code, nickname: nickname)
+                try await joinRoom.execute(input: JoinRoomInput(code: code, nickname: nickname))
             case .replay:
-                break
+                await repository.connect()
             }
         } catch {
             Log.room.error("Initial action failed: \(error.localizedDescription)")
