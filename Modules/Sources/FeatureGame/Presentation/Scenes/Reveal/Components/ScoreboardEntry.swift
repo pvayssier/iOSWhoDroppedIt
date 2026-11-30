@@ -1,14 +1,14 @@
 import Foundation
 
-struct ScoreboardEntry: Identifiable, Sendable {
-    let rank: Int
-    let socketId: String
-    let name: String
-    let score: Int
-    let delta: Int
-    let isYou: Bool
-    var id: String { socketId }
+public struct ScoreboardEntry: Identifiable, Equatable, Sendable {
+    public let rank: Int
+    public let socketId: String
+    public let name: String
+    public let score: Int
+    public let delta: Int
+    public let isYou: Bool
+    public var id: String { socketId }
 
-    var hue: Double { Double((rank * 67) % 360) }
-    var initials: String { String(name.prefix(1)).uppercased() }
+    public var hue: Double { Double((rank * 67) % 360) }
+    public var initials: String { String(name.prefix(1)).uppercased() }
 }

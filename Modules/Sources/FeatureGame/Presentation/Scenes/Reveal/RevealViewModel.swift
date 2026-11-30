@@ -38,6 +38,40 @@ public final class RevealViewModel {
         return myVote == reveal?.ownerSocketId
     }
 
+    public var revealedPlayers: [RevealedPlayer] {
+        guard let players = session.room?.players, let reveal else { return [] }
+        let localPlayer = players.first { $0.nickname == localNickname }
+        let myVote = localPlayer.flatMap { reveal.votes[$0.socketId] }
+
+        return players.enumerated().map { index, player in
+            let isDropper = player.socketId == reveal.ownerSocketId
+            return RevealedPlayer(
+                player: player,
+                index: index,
+                isDropper: isDropper,
+                wasWronglyAccused: !isDropper && myVote == player.socketId
+            )
+        }
+    }
+
+    public var scoreboardEntries: [ScoreboardEntry] {
+        let deltas = reveal?.deltas ?? [:]
+        return (reveal?.scores ?? []).enumerated().map { index, score in
+            ScoreboardEntry(
+                rank: index + 1,
+                socketId: score.socketId,
+                name: score.nickname,
+                score: score.score,
+                delta: deltas[score.socketId] ?? 0,
+                isYou: score.nickname == localNickname
+            )
+        }
+    }
+
+    public func pointsDelta(for player: Player) -> Int {
+        reveal?.deltas[player.socketId] ?? 0
+    }
+
     public func goNextRound() async {
         guard isHost, !isAdvancing else { return }
         isAdvancing = true

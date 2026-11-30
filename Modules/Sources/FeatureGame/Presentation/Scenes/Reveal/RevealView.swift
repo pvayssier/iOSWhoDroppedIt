@@ -31,7 +31,7 @@ public struct RevealView: View {
             VStack {
                 Spacer()
                 RevealScoreboardSheet(
-                    entries: scoreboardEntries,
+                    entries: viewModel.scoreboardEntries,
                     isHost: viewModel.isHost,
                     isAdvancing: viewModel.isAdvancing
                 ) {
@@ -91,19 +91,19 @@ public struct RevealView: View {
 
     private var grid: some View {
         LazyVGrid(columns: gridColumns, spacing: 10) {
-            ForEach(Array(playersWithMeta.enumerated()), id: \.element.player.id) { _, entry in
+            ForEach(viewModel.revealedPlayers) { entry in
                 if entry.isDropper {
                     RevealedCard(
                         angle: revealedFlipped ? 180 : 0,
-                        data: cardData(for: entry.player, idx: entry.idx),
-                        pointsDelta: viewModel.reveal?.deltas[entry.player.socketId] ?? 0,
+                        data: cardData(for: entry),
+                        pointsDelta: viewModel.pointsDelta(for: entry.player),
                         albumCoverURL: viewModel.track?.albumCoverURL
                     )
                 } else {
                     DSPlayerCard(
-                        data: cardData(for: entry.player, idx: entry.idx),
+                        data: cardData(for: entry),
                         state: .idle,
-                        badge: entry.badge
+                        badge: entry.wasWronglyAccused ? .wrong : nil
                     )
                 }
             }
@@ -112,54 +112,13 @@ public struct RevealView: View {
 
     private let gridColumns = Array(repeating: GridItem(.flexible(), spacing: 10), count: 3)
 
-    // MARK: - Derived data
-
-    private struct PlayerMeta {
-        let player: Player
-        let idx: Int
-        let isDropper: Bool
-        let badge: DSPlayerCardBadge?
-    }
-
-    private var playersWithMeta: [PlayerMeta] {
-        guard let players = viewModel.session.room?.players, let reveal = viewModel.reveal else {
-            return []
-        }
-        let localPlayer = players.first { $0.nickname == viewModel.localNickname }
-        let myVote = localPlayer.flatMap { reveal.votes[$0.socketId] }
-
-        return players.enumerated().map { idx, player in
-            let isDropper = player.socketId == reveal.ownerSocketId
-            var badge: DSPlayerCardBadge? = nil
-            if let voted = myVote, voted == player.socketId, !isDropper {
-                badge = .wrong
-            }
-            return PlayerMeta(player: player, idx: idx, isDropper: isDropper, badge: badge)
-        }
-    }
-
-    private var scoreboardEntries: [ScoreboardEntry] {
-        let source = viewModel.reveal?.scores ?? []
-        let deltas = viewModel.reveal?.deltas ?? [:]
-        return source.enumerated().map { idx, score in
-            ScoreboardEntry(
-                rank: idx + 1,
-                socketId: score.socketId,
-                name: score.nickname,
-                score: score.score,
-                delta: deltas[score.socketId] ?? 0,
-                isYou: score.nickname == viewModel.localNickname
-            )
-        }
-    }
-
-    private func cardData(for player: Player, idx: Int) -> DSPlayerCardData {
+    private func cardData(for entry: RevealedPlayer) -> DSPlayerCardData {
         DSPlayerCardData(
-            initials: String(player.nickname.prefix(1)),
-            name: player.nickname,
-            hue: Double((idx * 67) % 360),
+            initials: String(entry.player.nickname.prefix(1)),
+            name: entry.player.nickname,
+            hue: Double((entry.index * 67) % 360),
             isReady: true,
-            isYou: player.nickname == viewModel.localNickname
+            isYou: entry.player.nickname == viewModel.localNickname
         )
     }
 }
