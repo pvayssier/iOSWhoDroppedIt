@@ -19,7 +19,6 @@ let package = Package(
         .library(name: "FeatureHome", targets: ["FeatureHome"]),
         .library(name: "FeatureRoom", targets: ["FeatureRoom"]),
         .library(name: "FeatureGame", targets: ["FeatureGame"]),
-        .library(name: "FeatureMusicKit", targets: ["FeatureMusicKit"]),
 
         .library(name: "Previews", targets: ["FeatureHomePreviews", "FeatureRoomPreviews", "FeatureGamePreviews"]),
 
@@ -171,24 +170,6 @@ let package = Package(
                 .product(name: "Factory", package: "Factory"),
             ],
             path: "Sources/FeatureGame/Previews"
-        ),
-
-        // FeatureMusicKit (pas de Previews pour l'instant — UI non créée)
-        .target(
-            name: "FeatureMusicKit",
-            dependencies: [
-                "Core", "DesignSystem", "DI",
-                .product(name: "Factory", package: "Factory"),
-            ],
-            path: "Sources/FeatureMusicKit"
-        ),
-        .testTarget(
-            name: "FeatureMusicKitTests",
-            dependencies: [
-                "FeatureMusicKit", "Core",
-                .product(name: "Factory", package: "Factory"),
-            ],
-            path: "Tests/FeatureMusicKitTests"
         ),
     ]
 )

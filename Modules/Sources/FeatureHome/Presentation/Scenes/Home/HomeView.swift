@@ -23,7 +23,6 @@ public struct HomeView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: DSSpacing.xl) {
                         greeting
-//                        statStrip
                         ctaStack
                     }
                     .padding(.horizontal, DSSpacing.screenHorizontal)
@@ -31,13 +30,6 @@ public struct HomeView: View {
                     .padding(.bottom, 120)
                 }
             }
-
-//            VStack {
-//                Spacer()
-//                HomeFriendsBand()
-//                    .padding(.horizontal, DSSpacing.screenHorizontal)
-//                    .padding(.bottom, DSSpacing.xl)
-//            }
         }
         .navigationBarHidden(true)
         .navigationDestination(for: HomeRoute.self) { route in
@@ -98,14 +90,6 @@ public struct HomeView: View {
                 .foregroundStyle(DSColors.text)
                 .lineSpacing(-4)
                 .tracking(-1)
-        }
-    }
-
-    private var statStrip: some View {
-        HStack(spacing: DSSpacing.s) {
-            HomeStatCard(value: "47", label: "Parties")
-            HomeStatCard(value: "62%", label: "Win rate")
-            HomeStatCard(value: "4", label: "Streak")
         }
     }
 

@@ -90,20 +90,6 @@
                ReferencedContainer = "container:">
             </BuildableReference>
          </BuildActionEntry>
-         <BuildActionEntry
-            buildForTesting = "YES"
-            buildForRunning = "NO"
-            buildForProfiling = "NO"
-            buildForArchiving = "NO"
-            buildForAnalyzing = "NO">
-            <BuildableReference
-               BuildableIdentifier = "primary"
-               BlueprintIdentifier = "FeatureMusicKitTests"
-               BuildableName = "FeatureMusicKitTests"
-               BlueprintName = "FeatureMusicKitTests"
-               ReferencedContainer = "container:">
-            </BuildableReference>
-         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction
@@ -169,16 +155,6 @@
                BlueprintIdentifier = "FeatureGameTests"
                BuildableName = "FeatureGameTests"
                BlueprintName = "FeatureGameTests"
-               ReferencedContainer = "container:">
-            </BuildableReference>
-         </TestableReference>
-         <TestableReference
-            skipped = "NO">
-            <BuildableReference
-               BuildableIdentifier = "primary"
-               BlueprintIdentifier = "FeatureMusicKitTests"
-               BuildableName = "FeatureMusicKitTests"
-               BlueprintName = "FeatureMusicKitTests"
                ReferencedContainer = "container:">
             </BuildableReference>
          </TestableReference>
