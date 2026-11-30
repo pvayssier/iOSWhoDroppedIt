@@ -1,7 +1,7 @@
 ## macOS
 .DS_Store
 
-## Xcode — user-specific (jamais partagé)
+## Xcode user data
 xcuserdata/
 *.xcuserstate
 *.xcscmblueprint
@@ -15,23 +15,24 @@ build/
 *.ipa
 *.app.dSYM.zip
 *.dSYM
+*.xcresult
+test_output/
 
 ## Swift Package Manager
-# NB : on NE PAS ignorer .swiftpm/xcode/xcshareddata (contient le scheme partagé CoreTests)
+# Keep .swiftpm/xcode/xcshareddata: it holds the shared AllTests/CoreTests schemes.
 .build/
 .swiftpm/xcode/package.xcworkspace/
 .swiftpm/configuration/
 Packages/
 
-## Fastlane (sorties générées)
+## Fastlane
 fastlane/report.xml
 fastlane/Preview.html
 fastlane/test_output/
 fastlane/README.md
-test_output/
-*.xcresult
 
-## Secrets / signature — ne JAMAIS committer
+## Secrets and signing
+GoogleService-Info.plist
 *.p8
 *.p12
 *.mobileprovision
@@ -39,6 +40,6 @@ test_output/
 .env
 .env.*
 
-## Ruby / Bundler (si install locale de gems)
+## Ruby / Bundler
 /.bundle/
 vendor/bundle/
