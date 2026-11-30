@@ -22,6 +22,20 @@ public struct Room: Sendable, Equatable, Identifiable {
         self.status = status
         self.maxTracksPerPlayer = maxTracksPerPlayer
     }
+
+    public func updating(
+        players: [Player]? = nil,
+        status: RoomStatus? = nil,
+        maxTracksPerPlayer: Int? = nil
+    ) -> Room {
+        Room(
+            code: code,
+            hostSocketId: hostSocketId,
+            players: players ?? self.players,
+            status: status ?? self.status,
+            maxTracksPerPlayer: maxTracksPerPlayer ?? self.maxTracksPerPlayer
+        )
+    }
 }
 
 public enum RoomStatus: String, Sendable, Equatable {
@@ -29,29 +43,4 @@ public enum RoomStatus: String, Sendable, Equatable {
     case preparing
     case playing
     case ended
-}
-
-public struct Player: Sendable, Equatable, Identifiable {
-    public let socketId: String
-    public let nickname: String
-    public let score: Int
-    public let isReady: Bool
-
-    public var id: String { socketId }
-
-    public init(
-        socketId: String,
-        nickname: String,
-        score: Int = 0,
-        isReady: Bool = false
-    ) {
-        self.socketId = socketId
-        self.nickname = nickname
-        self.score = score
-        self.isReady = isReady
-    }
-
-    public func settingReady(_ isReady: Bool) -> Player {
-        Player(socketId: socketId, nickname: nickname, score: score, isReady: isReady)
-    }
 }
