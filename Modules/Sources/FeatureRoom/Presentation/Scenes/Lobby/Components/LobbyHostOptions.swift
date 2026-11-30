@@ -1,9 +1,11 @@
 import SwiftUI
 import DesignSystem
 
-/// Réglages host du Lobby — liste de paramètres de la partie.
-/// Actuellement seule "Musiques par joueur" est réellement configurable
-/// (les autres restent en dur pour V1).
+/// Réglages host du Lobby.
+///
+/// Seul "Musiques par joueur" est réellement configurable, donc c'est le seul
+/// réglage affiché : montrer des lignes figées ("Catégorie imposée", "Chrono de
+/// vote") laissait croire à des options désactivées plutôt qu'absentes.
 struct LobbyHostOptions: View {
     let isHost: Bool
     let maxTracksPerPlayer: Int
@@ -16,10 +18,6 @@ struct LobbyHostOptions: View {
 
             VStack(spacing: 0) {
                 maxTracksRow
-                Divider().overlay(DSColors.stroke)
-                OptionRow(label: "Catégorie imposée", value: "Aucune", isEditable: false)
-                Divider().overlay(DSColors.stroke)
-                OptionRow(label: "Chrono de vote", value: "30 s", isEditable: false, isLast: true)
             }
             .background(DSColors.surface, in: RoundedRectangle(cornerRadius: DSRadius.card))
             .overlay(RoundedRectangle(cornerRadius: DSRadius.card).stroke(DSColors.stroke, lineWidth: 1))
@@ -62,17 +60,16 @@ struct LobbyHostOptions: View {
             .padding(.horizontal, DSSpacing.m)
             .padding(.vertical, 14)
         } else {
-            OptionRow(label: "Musiques par joueur", value: "\(maxTracksPerPlayer)", isEditable: false)
+            OptionRow(label: "Musiques par joueur", value: "\(maxTracksPerPlayer)")
         }
     }
 }
 
-/// Ligne read-only pour les options non éditables encore.
+/// Ligne read-only — utilisée pour les joueurs non-host, qui voient le réglage
+/// choisi par le host sans pouvoir y toucher.
 private struct OptionRow: View {
     let label: String
     let value: String
-    let isEditable: Bool
-    var isLast: Bool = false
 
     var body: some View {
         HStack {
@@ -80,11 +77,11 @@ private struct OptionRow: View {
             Spacer()
             Text(value)
                 .font(DSTypography.displayBody)
-                .foregroundStyle(isEditable ? DSColors.primary : DSColors.textMuted)
+                .foregroundStyle(DSColors.textMuted)
                 .padding(.horizontal, DSSpacing.xs)
                 .padding(.vertical, 6)
                 .background(
-                    (isEditable ? DSColors.primary.opacity(0.1) : DSColors.text.opacity(0.03)),
+                    DSColors.text.opacity(0.03),
                     in: RoundedRectangle(cornerRadius: 10)
                 )
         }
