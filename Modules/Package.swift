@@ -152,7 +152,7 @@ let package = Package(
         .target(
             name: "FeatureGamePreviews",
             dependencies: [
-                "FeatureGame", "FeatureRoom", "DesignSystem", "Core", "DI",
+                "FeatureGame", "FeatureRoom", "FeatureRoomPreviews", "DesignSystem", "Core", "DI",
                 .product(name: "Factory", package: "Factory"),
             ],
             path: "Sources/FeatureGame/Previews"

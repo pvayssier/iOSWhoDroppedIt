@@ -1,32 +1,5 @@
 import SwiftUI
 
-public struct DSPlayerCardData: Equatable, Sendable {
-    public let initials: String
-    public let name: String
-    public let hue: Double
-    public let isReady: Bool
-    public let isYou: Bool
-
-    public init(initials: String, name: String, hue: Double, isReady: Bool = false, isYou: Bool = false) {
-        self.initials = initials
-        self.name = name
-        self.hue = hue
-        self.isReady = isReady
-        self.isYou = isYou
-    }
-}
-
-public enum DSPlayerCardState: Equatable, Sendable {
-    case idle
-    case selected
-    case host
-}
-
-public enum DSPlayerCardBadge: Equatable, Sendable {
-    case correct
-    case wrong
-}
-
 public struct DSPlayerCard: View {
     private let data: DSPlayerCardData
     private let state: DSPlayerCardState
@@ -130,36 +103,5 @@ public struct DSPlayerCard: View {
             .shadow(color: (badge == .correct ? DSColors.success : DSColors.danger).opacity(0.5), radius: 8)
             .offset(x: 14, y: 14)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
-    }
-}
-
-public struct DSYouCard: View {
-    private let data: DSPlayerCardData
-
-    public init(data: DSPlayerCardData) {
-        self.data = data
-    }
-
-    public var body: some View {
-        ZStack {
-            RoundedRectangle(cornerRadius: DSRadius.card)
-                .fill(DSColors.text.opacity(0.025))
-                .overlay(
-                    RoundedRectangle(cornerRadius: DSRadius.card)
-                        .strokeBorder(style: StrokeStyle(lineWidth: 1.5, dash: [6, 4]))
-                        .foregroundStyle(DSColors.stroke)
-                )
-
-            VStack(spacing: DSSpacing.xs) {
-                DSAvatar(initials: data.initials, hue: data.hue, size: 64)
-                    .opacity(0.5)
-                Text("\(data.name) · ne peux pas")
-                    .font(DSTypography.displaySmall)
-                    .foregroundStyle(DSColors.textMuted)
-                    .lineLimit(1)
-            }
-            .padding(DSSpacing.s)
-        }
-        .aspectRatio(1, contentMode: .fit)
     }
 }

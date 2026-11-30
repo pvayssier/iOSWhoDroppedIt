@@ -1,7 +1,9 @@
 import SwiftUI
 import Factory
 import FeatureGame
+import Core
 import FeatureRoom
+import FeatureRoomPreviews
 
 // MARK: - Reveal Previews
 
