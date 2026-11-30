@@ -53,6 +53,12 @@ public final class GameViewModel {
         ticker?.cancel()
     }
 
+    public func leaveRoom() async {
+        audio.stop()
+        ticker?.cancel()
+        try? await repository.leaveRoom()
+    }
+
     /// Réagit aux changements de track (round suivant) — relance audio (host) + timer (tous).
     public func onTrackChanged() {
         startTrackIfNeeded()

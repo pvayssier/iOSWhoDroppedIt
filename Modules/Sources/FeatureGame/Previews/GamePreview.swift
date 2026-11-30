@@ -1,16 +1,11 @@
 import SwiftUI
 import Factory
 import FeatureGame
+import Core
 import FeatureRoom
+import FeatureRoomPreviews
 
 // MARK: - Game Previews
-//
-// On enregistre un MockRoomRepository pré-rempli avec une session "voting"
-// (track en cours + dropper local ou pas). Le GameViewModel injecté lit
-// l'AudioPlayer + la session — le visuel reflète exactement le state mocké.
-//
-// AVPlayer essaie de jouer `about:blank` → échoue silencieusement, le timer
-// + la grille restent visuels.
 
 #Preview("Game — Voteur (vote en cours)") {
     let room = RoomMocks.sampleRoom()
@@ -32,7 +27,7 @@ import FeatureRoom
         return mock
     }
     return NavigationStack {
-        GameView(roomCode: "XK9MQ2", isHost: false) {}
+        GameView(roomCode: "XK9MQ2", isHost: false, onReveal: {})
     }
 }
 
@@ -53,11 +48,11 @@ import FeatureRoom
             expectedVotes: 5
         ))
         mock.session.setLocalNickname("Toi")
-        mock.session.setLocalVote("host-001")  // a voté pour Marco
+        mock.session.setLocalVote("host-001")
         return mock
     }
     return NavigationStack {
-        GameView(roomCode: "XK9MQ2", isHost: false) {}
+        GameView(roomCode: "XK9MQ2", isHost: false, onReveal: {})
     }
 }
 
@@ -81,7 +76,7 @@ import FeatureRoom
         return mock
     }
     return NavigationStack {
-        GameView(roomCode: "XK9MQ2", isHost: true) {}
+        GameView(roomCode: "XK9MQ2", isHost: true, onReveal: {})
     }
 }
 
@@ -97,7 +92,7 @@ import FeatureRoom
                 albumCoverURL: nil,
                 previewURL: URL(string: "about:blank")!
             ),
-            isLocalDropper: true,    // ← c'est NOUS le dropper
+            isLocalDropper: true,
             voteCount: 2,
             expectedVotes: 5
         ))
@@ -105,6 +100,6 @@ import FeatureRoom
         return mock
     }
     return NavigationStack {
-        GameView(roomCode: "XK9MQ2", isHost: true) {}
+        GameView(roomCode: "XK9MQ2", isHost: true, onReveal: {})
     }
 }

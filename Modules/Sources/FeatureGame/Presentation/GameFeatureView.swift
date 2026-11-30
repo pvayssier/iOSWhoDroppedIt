@@ -25,21 +25,21 @@ public struct GameFeatureView: View {
 
     public var body: some View {
         NavigationStack(path: $coordinator.path) {
-            GameView(roomCode: roomCode, isHost: isHost) {
-                coordinator.showReveal()
-            }
+            GameView(
+                roomCode: roomCode,
+                isHost: isHost,
+                onReveal: { coordinator.showReveal() },
+                onQuit: { coordinator.onExit?() }
+            )
             .navigationDestination(for: GameRoute.self) { _ in
                 RevealView(roomCode: roomCode, isHost: isHost)
             }
         }
-        // Cycle de round : voting → revealing → voting … → ended
         .onChange(of: repository.session.gameState) { _, newState in
             switch newState {
             case .voting:
-                // Round suivant arrivé → pop Reveal pour revenir à Game
                 coordinator.popToGame()
             case .ended:
-                // Pool épuisé → bubble up vers AppCoordinator pour Recap
                 onGameEnded(roomCode, isHost)
             default:
                 break

@@ -9,7 +9,7 @@ import SwiftUI
 import Core
 import FeatureRoom
 
-enum AppScreen: Hashable {
+nonisolated enum AppScreen: Hashable {
     case home
     case room(action: LobbyAction)
     /// La track elle-même vit dans RoomSession (singleton) — pas besoin de la

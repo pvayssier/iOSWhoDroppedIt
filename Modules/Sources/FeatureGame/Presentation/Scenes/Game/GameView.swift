@@ -4,14 +4,22 @@ import DesignSystem
 
 public struct GameView: View {
     @State private var viewModel: GameViewModel
+    @State private var showsQuitConfirmation = false
     let onReveal: () -> Void
+    let onQuit: () -> Void
 
-    public init(roomCode: String, isHost: Bool, onReveal: @escaping () -> Void) {
+    public init(
+        roomCode: String,
+        isHost: Bool,
+        onReveal: @escaping () -> Void,
+        onQuit: @escaping () -> Void = {}
+    ) {
         self._viewModel = State(initialValue: GameViewModel(
             roomCode: roomCode,
             isHost: isHost
         ))
         self.onReveal = onReveal
+        self.onQuit = onQuit
     }
 
     public var body: some View {
@@ -54,8 +62,6 @@ public struct GameView: View {
         .onChange(of: viewModel.track) { _, _ in
             viewModel.onTrackChanged()
         }
-        // Le serveur envoie 'reveal' → session.gameState = .revealing
-        // → on bubble up vers GameCoordinator pour transitionner.
         .onChange(of: viewModel.session.gameState) { _, newState in
             if newState == .revealing {
                 onReveal()
@@ -67,7 +73,20 @@ public struct GameView: View {
 
     private var header: some View {
         HStack {
-            DSGlassIconButton(systemImage: "xmark") { /* TODO quit */ }
+            DSGlassIconButton(systemImage: "xmark") { showsQuitConfirmation = true }
+                .confirmationDialog(
+                    "Quitter la partie ?",
+                    isPresented: $showsQuitConfirmation,
+                    titleVisibility: .visible
+                ) {
+                    Button("Quitter", role: .destructive) {
+                        Task {
+                            await viewModel.leaveRoom()
+                            onQuit()
+                        }
+                    }
+                    Button("Annuler", role: .cancel) {}
+                }
             Spacer()
             DSEyebrow(viewModel.isDropper ? "Tu es le dropper" : "Vote en cours")
             Spacer()
