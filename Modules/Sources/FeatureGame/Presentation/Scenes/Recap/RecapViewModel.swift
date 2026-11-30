@@ -25,8 +25,6 @@ public final class RecapViewModel {
     public var localNickname: String? { session.localNickname }
     public var winner: PlayerScore? { finalScores.first }
 
-    /// Vrai dès que la session pointe vers une nouvelle room (replayReady reçu)
-    /// → la View bubble up vers AppCoordinator pour transitionner vers le Lobby.
     public var hasReplayReady: Bool {
         guard let currentCode = session.room?.code else { return false }
         return currentCode != oldRoomCode && session.gameState == .lobby
@@ -45,8 +43,6 @@ public final class RecapViewModel {
         defer { isLeaving = false }
         do {
             try await repository.leaveRoom()
-            // Côté serveur, leaveRoom + (si dernière personne) suppression.
-            // La session sera reset à la prochaine création/join, ou par la navigation.
         } catch {
             errorMessage = "Impossible de quitter la room."
         }
@@ -58,7 +54,6 @@ public final class RecapViewModel {
         defer { isRequestingReplay = false }
         do {
             try await repository.requestReplay(oldCode: oldRoomCode)
-            // La transition vers Lobby est triggered par .onChange sur hasReplayReady côté View.
         } catch {
             errorMessage = "Impossible de relancer une partie."
         }

@@ -1,7 +1,6 @@
 import SwiftUI
 import DesignSystem
 
-/// Timer monospace 64pt avec progress bar gradient.
 struct GameTimer: View {
     let remainingSec: Int
     let totalSec: Int

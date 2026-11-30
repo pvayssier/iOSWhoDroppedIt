@@ -1,8 +1,6 @@
 import Foundation
 import FeatureRoom
 
-/// Données de référence partagées entre tous les previews de FeatureRoom.
-/// Édite ces valeurs pour expérimenter sans recompiler le main target.
 public enum RoomMocks {
 
     // MARK: - Players
@@ -36,8 +34,6 @@ public enum RoomMocks {
         )
     }
 
-    /// Room avec un mix de players prêts et pas prêts pour tester la strip.
-    /// `readyIndexes` = indexes des players ayant `isReady = true` (0-indexed).
     public static func sampleRoomWithReadyMap(
         readyIndexes: Set<Int>,
         players: [Player] = samplePlayers,
@@ -68,17 +64,17 @@ public enum RoomMocks {
             trackId: trackId,
             ownerSocketId: ownerSocketId,
             votes: [
-                "p-002": ownerSocketId,    // Léa a deviné juste
-                "p-003": "p-004",          // Yuki a voté Sam (wrong)
-                "p-004": ownerSocketId,    // Sam a deviné juste
-                "p-005": "p-002",          // Inès a voté Léa (wrong)
-                "p-006": ownerSocketId,    // Toi a deviné juste
+                "p-002": ownerSocketId,
+                "p-003": "p-004",
+                "p-004": ownerSocketId,
+                "p-005": "p-002",
+                "p-006": ownerSocketId,
             ],
             deltas: [
                 "p-002": 3,
                 "p-004": 3,
                 "p-006": 3,
-                ownerSocketId: 2,  // 2 bluffs réussis
+                ownerSocketId: 2,
             ],
             scores: sampleFinalScores()
         )

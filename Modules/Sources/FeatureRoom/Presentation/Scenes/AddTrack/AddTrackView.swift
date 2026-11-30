@@ -10,9 +10,6 @@ public struct AddTrackView: View {
         self.onConfirmed = onConfirmed
     }
 
-    /// Raccourcis de recherche : des artistes plutôt que des genres — un nom
-    /// d'artiste renvoie des titres identifiables tout de suite, là où un genre
-    /// remontait souvent des morceaux inconnus qui cassaient le jeu.
     private let chips = ["Daft Punk", "Billie Eilish", "The Weeknd", "AC/DC"]
 
     public var body: some View {
@@ -97,8 +94,6 @@ public struct AddTrackView: View {
                 .padding(.top, DSSpacing.l)
                 .frame(maxWidth: .infinity)
         } else if let searchError = viewModel.searchErrorMessage {
-            // En ligne et non bloquant : la recherche part toute seule en
-            // tapant, une alerte modale par échec serait insupportable.
             emptyState(searchError)
         } else if viewModel.results.isEmpty && !viewModel.query.isEmpty {
             emptyState("Aucun résultat. Essaye un autre terme.")

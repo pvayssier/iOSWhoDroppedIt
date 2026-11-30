@@ -1,7 +1,5 @@
 import Foundation
 
-/// Track normalisée — miroir du DTO backend `NormalizedTrackDto`.
-/// Dans le Domain on garde une struct neutre (pas de Codable ici, c'est l'affaire de Data).
 public struct Track: Sendable, Equatable, Identifiable {
     public let id: String
     public let title: String

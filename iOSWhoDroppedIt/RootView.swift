@@ -1,8 +1,3 @@
-//
-//  RootView.swift
-//  iOSWhoDroppedIt
-//
-
 import SwiftUI
 import DesignSystem
 import FeatureHome
@@ -12,16 +7,10 @@ import FeatureGame
 struct RootView: View {
     @Bindable var coordinator: AppCoordinator
 
-    /// Override du thème système choisi par l'utilisateur (Système/Clair/Sombre).
     @AppStorage(AppTheme.storageKey) private var theme: AppTheme = .system
 
-    /// Splash animée affichée par-dessus le contenu au lancement.
     @State private var isBooting = true
 
-    /// L'app n'a rien à charger au démarrage (pas d'auth, le socket ne se
-    /// connecte qu'à la création/jonction d'une room). Cette durée est donc
-    /// purement perceptive : assez longue pour voir l'animation, randomisée
-    /// pour que le lancement ne paraisse pas mécaniquement identique.
     private static let splashDuration: ClosedRange<Double> = 0.8...1.2
 
     var body: some View {
@@ -61,9 +50,6 @@ struct RootView: View {
                     roomCode: roomCode,
                     isHost: isHost,
                     onGoHome: { coordinator.goHome() },
-                    // Quand le serveur a ack le replay, la session pointe sur
-                    // la nouvelle room — on route vers le Lobby en mode .replay
-                    // qui ne re-emit pas create/join.
                     onReplayReady: { _ in coordinator.startReplayLobby() }
                 )
             }

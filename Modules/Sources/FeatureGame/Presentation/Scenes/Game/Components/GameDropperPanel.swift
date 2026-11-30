@@ -1,8 +1,6 @@
 import SwiftUI
 import DesignSystem
 
-/// Affiché à la place de la grille pour le joueur qui a drop la track courante.
-/// Pas de vote possible — on attend les autres.
 struct GameDropperPanel: View {
     let voteCount: Int
     let expectedVotes: Int

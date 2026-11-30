@@ -1,7 +1,5 @@
 import SwiftUI
 
-/// Label "eyebrow" — petite majuscule trackée au-dessus des sections.
-/// Récurrent dans les maquettes ("Code d'invitation", "Joueurs · 6/12").
 public struct DSEyebrow: View {
     private let text: String
     private let color: Color?

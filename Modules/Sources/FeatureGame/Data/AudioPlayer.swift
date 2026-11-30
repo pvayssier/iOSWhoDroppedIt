@@ -2,10 +2,6 @@ import Foundation
 import AVFoundation
 import Core
 
-/// Wrapper minimal autour d'AVPlayer pour la lecture d'extraits 30s.
-///
-/// `@Observable` → la View peut lire `currentTime` et `isPlaying` directement
-/// et se re-rendre automatiquement.
 @MainActor
 @Observable
 public final class AudioPlayer {
@@ -54,8 +50,6 @@ public final class AudioPlayer {
     // MARK: - Private
 
     private func configureAudioSession() {
-        // .playback : la track continue même si le device est en mode silencieux
-        // (un party game musical n'a aucun intérêt à se taire en silent mode).
         do {
             try AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [])
             try AVAudioSession.sharedInstance().setActive(true)

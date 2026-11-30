@@ -1,8 +1,6 @@
 import SwiftUI
 import DesignSystem
 
-/// Carte CTA réutilisée pour "Créer" et "Rejoindre" sur Home.
-/// Configuration via paramètres — pas de fork interne sur "type" pour rester flexible.
 struct HomeCTACard: View {
     let title: String
     let subtitle: String

@@ -1,7 +1,5 @@
 import SwiftUI
 
-/// Champ de saisie avec label flottant + animation focus accent.
-/// Style aligné sur le mock Auth/Lobby.
 public struct DSField: View {
     @Binding private var text: String
     @FocusState private var isFocused: Bool
@@ -46,7 +44,6 @@ public struct DSField: View {
                 .stroke(isFocused ? DSColors.accent : .clear, lineWidth: 1.5)
         )
         .background(
-            // Halo focus
             RoundedRectangle(cornerRadius: 14)
                 .stroke(isFocused ? DSColors.accent.opacity(0.18) : .clear, lineWidth: 4)
         )

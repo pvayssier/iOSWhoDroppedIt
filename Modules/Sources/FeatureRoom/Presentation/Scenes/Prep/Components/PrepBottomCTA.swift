@@ -1,12 +1,6 @@
 import SwiftUI
 import DesignSystem
 
-/// CTA du bas de Prep — dispatche selon (isHost, canReady, isLocalReady, allNonHostReady).
-///
-/// - Host, pas tous prêts  → waiting label "En attente 4/6"
-/// - Host, tous prêts      → PrimaryButton "Lancer la partie"
-/// - Guest, pas prêt       → PrimaryButton "Prêt (X/Y)" (grisé si canReady=false)
-/// - Guest, prêt           → outlined confirmé "Prêt · X/Y" (toggleable)
 struct PrepBottomCTA: View {
     let isHost: Bool
     let isLocalReady: Bool
@@ -62,7 +56,6 @@ struct PrepBottomCTA: View {
         }
     }
 
-    /// État "prêt validé" — outlined check, tappable pour dé-marquer.
     private var readyConfirmedButton: some View {
         Button(action: onReadyTap) {
             HStack(spacing: DSSpacing.xs) {
@@ -83,7 +76,6 @@ struct PrepBottomCTA: View {
         .disabled(isBusy)
     }
 
-    /// État "pas prêt" — Primary CTA. Grisé si canReady=false (slots incomplets).
     private var readyPrimaryButton: some View {
         DSPrimaryButton(
             "Prêt (\(readyCount)/\(totalCount))",

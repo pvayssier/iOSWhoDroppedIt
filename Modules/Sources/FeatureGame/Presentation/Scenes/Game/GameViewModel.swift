@@ -9,7 +9,6 @@ public final class GameViewModel {
     public let roomCode: String
     public let isHost: Bool
 
-    /// Timer côté client — purement UX. Le filet anti-AFK vit côté serveur (35s).
     public private(set) var remainingSec: Int = 30
 
     @ObservationIgnored @Injected(\.audioPlayer) private var audio
@@ -31,9 +30,7 @@ public final class GameViewModel {
     public var voteCount: Int { session.voteCount }
     public var expectedVotes: Int { session.expectedVoteCount }
 
-    /// Joueurs qu'on peut voter = tous sauf soi-même.
-    /// (On NE peut PAS exclure le dropper côté UI — sinon le dropper serait
-    /// trivialement identifiable.)
+    // The dropper stays in the list on purpose: hiding them would reveal who dropped the track.
     public var votableTargets: [Player] {
         guard let players = session.room?.players, let me = session.localNickname else {
             return session.room?.players ?? []
@@ -59,17 +56,12 @@ public final class GameViewModel {
         try? await repository.leaveRoom()
     }
 
-    /// Réagit aux changements de track (round suivant) — relance audio (host) + timer (tous).
     public func onTrackChanged() {
         startTrackIfNeeded()
         remainingSec = 30
         startTimer()
     }
 
-    /// État de lecture affiché dans le banner.
-    /// Host : la vérité vient d'AVPlayer.
-    /// Invités : on dérive du timer client (la musique tourne sur le téléphone
-    /// du host, on ne peut pas connaître son état pause/play sans event WS dédié).
     public var isPlaying: Bool {
         isHost ? audio.isPlaying : (remainingSec > 0 && remainingSec < 30)
     }
@@ -90,13 +82,12 @@ public final class GameViewModel {
     // MARK: - Vote
 
     public func vote(for socketId: String) {
-        guard !isDropper else { return }                  // safety
-        guard session.localVote != socketId else { return } // déjà voté pareil
+        guard !isDropper else { return }
+        guard session.localVote != socketId else { return }
         Task {
             do {
                 try await repository.vote(code: roomCode, forSocketId: socketId)
             } catch {
-                // L'erreur sera surfacée via session.lastError côté view.
             }
         }
     }
@@ -104,9 +95,6 @@ public final class GameViewModel {
     // MARK: - Private
 
     private func startTrackIfNeeded() {
-        // Seul l'host joue la musique. Les invités voient le banner now-playing
-        // (titre/artiste) mais c'est silencieux sur leur device — la musique
-        // tourne sur le téléphone du host à la cantonade pour la table.
         guard isHost else { return }
         guard let track = session.currentTrack, track.trackId != lastPlayedTrackId else {
             return

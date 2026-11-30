@@ -2,10 +2,6 @@ import SwiftUI
 import Core
 import DesignSystem
 
-/// Écran de préparation — chaque joueur ajoute ses tracks + marque "prêt".
-/// Le host lance la partie quand tout le monde est prêt.
-///
-/// Search est présenté en `.sheet` modal (pas de navigation push).
 public struct PrepView: View {
     @State private var viewModel: PrepViewModel
     @State private var showsSearch: Bool = false
@@ -77,8 +73,6 @@ public struct PrepView: View {
             }
             .presentationDetents([.large])
         }
-        // Transition Prep → Game observée via gameState — le serveur émit
-        // gameStarted + trackPlaying quand le host tap "Lancer".
         .onChange(of: viewModel.session.gameState) { _, newState in
             if newState == .voting {
                 coordinator.onStartGame?(viewModel.roomCode, viewModel.isHost)
@@ -103,7 +97,6 @@ public struct PrepView: View {
     private var header: some View {
         HStack {
             DSGlassIconButton(systemImage: "chevron.left") {
-                // Retour visuel au Lobby (le player reste dans la room côté serveur).
                 coordinator.goBack()
             }
             Spacer()

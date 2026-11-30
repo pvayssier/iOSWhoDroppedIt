@@ -1,19 +1,15 @@
 import Foundation
 import Core
 
-/// Contrat d'un client HTTP — abstraction qui permet de mocker en tests
-/// sans tirer URLSession.
 public protocol HTTPClient: Sendable {
     func send<Response: Decodable & Sendable>(
         _ endpoint: HTTPEndpoint,
         as: Response.Type
     ) async throws -> Response
 
-    /// Variante pour les endpoints qui ne retournent pas de contenu typé.
     func send(_ endpoint: HTTPEndpoint) async throws
 }
 
-/// Implémentation URLSession + async/await — aucune dépendance externe.
 public final class URLSessionHTTPClient: HTTPClient {
     private let baseURL: URL
     private let session: URLSession
@@ -24,8 +20,6 @@ public final class URLSessionHTTPClient: HTTPClient {
         self.session = session
 
         let decoder = JSONDecoder()
-        // Le backend expose camelCase (NestJS + class-validator) → pas de conversion.
-        // Si un jour un endpoint expose snake_case, on créera un decoder dédié.
         self.decoder = decoder
     }
 
@@ -57,9 +51,7 @@ public final class URLSessionHTTPClient: HTTPClient {
         } catch is CancellationError {
             throw CancellationError()
         } catch let urlError as URLError where urlError.code == .cancelled {
-            // Annulation volontaire (debounce, vue quittée) : ce n'est PAS une
-            // panne réseau. La confondre avec `.network` faisait remonter
-            // "Connexion impossible" à chaque frappe pendant une recherche.
+            // Debounced searches cancel in-flight requests; that is not a network failure.
             throw CancellationError()
         } catch {
             Log.network.error("Request failed for \(endpoint.path): \(error.localizedDescription)")

@@ -1,9 +1,6 @@
 import Foundation
 @testable import FeatureRoom
 
-/// Mock du `MusicSearchRepository` — renvoie des résultats stubés et note la
-/// dernière requête. `@unchecked Sendable` : la mutation reste sur le MainActor
-/// (appelée par les VMs isolés MainActor).
 final class MockMusicSearchRepository: MusicSearchRepository, @unchecked Sendable {
     var stubbedResults: [Track] = []
     var errorToThrow: Error?

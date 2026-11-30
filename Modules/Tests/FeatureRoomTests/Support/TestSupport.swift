@@ -2,9 +2,6 @@ import Foundation
 import Factory
 @testable import FeatureRoom
 
-/// Enregistre des mocks dans le container Factory pour un test.
-/// Les VMs résolvent `roomRepository` / `musicSearchRepository` à leur init :
-/// il faut donc enregistrer AVANT de construire la VM.
 @MainActor
 enum TestContainer {
     @discardableResult
@@ -20,8 +17,6 @@ enum TestContainer {
     }
 }
 
-/// Attend qu'une condition devienne vraie (pour la logique asynchrone : Task
-/// dans onAppear, debounce de recherche). Poll léger avec timeout.
 @MainActor
 func waitUntil(
     timeout: Duration = .seconds(2),

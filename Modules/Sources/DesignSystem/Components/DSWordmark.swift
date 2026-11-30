@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// "who·dropped·it" — logo wordmark avec point néon.
 public struct DSWordmark: View {
     private let size: CGFloat
 

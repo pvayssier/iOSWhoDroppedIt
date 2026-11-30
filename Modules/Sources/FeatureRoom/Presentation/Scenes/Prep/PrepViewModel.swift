@@ -2,9 +2,6 @@ import Foundation
 import Factory
 import Core
 
-/// Un slot dans la liste "Mes musiques". Le nombre de slots est fixé par
-/// `Room.maxTracksPerPlayer` : les N premiers sont remplis (Track) et les
-/// suivants sont vides (empty), tap → ouvre la sheet Search.
 public enum PrepSlot: Equatable, Identifiable {
     case filled(Track)
     case empty(index: Int)
@@ -39,7 +36,6 @@ public final class PrepViewModel {
 
     public var maxTracksPerPlayer: Int { session.maxTracksPerPlayer }
 
-    /// Liste ordonnée : mes tracks (jusqu'à N) + slots vides pour compléter.
     public var slots: [PrepSlot] {
         var result: [PrepSlot] = session.myTracks.map { .filled($0) }
         let missing = max(0, maxTracksPerPlayer - result.count)
@@ -56,15 +52,12 @@ public final class PrepViewModel {
     public var totalPlayers: Int { players.count }
     public var readyPlayersCount: Int { players.filter { $0.isReady }.count }
 
-    /// Tous les non-hosts sont prêts.
     public var allNonHostReady: Bool {
         let nonHosts = players.filter { $0.socketId != session.room?.hostSocketId }
         guard !nonHosts.isEmpty else { return false }
         return nonHosts.allSatisfy { $0.isReady }
     }
 
-    /// Statut ready du joueur local. Résolu via nickname faute d'un socketId
-    /// local exposé (V1 — à hardener quand on aura une auth).
     public var isLocalReady: Bool {
         guard let nickname = session.localNickname else { return false }
         return players.first { $0.nickname == nickname }?.isReady ?? false
@@ -81,7 +74,6 @@ public final class PrepViewModel {
         do {
             try await repository.setReady(code: roomCode, isReady: !isLocalReady)
         } catch {
-            // L'erreur remonte via session.lastError.
         }
     }
 
@@ -89,7 +81,6 @@ public final class PrepViewModel {
         do {
             try await repository.removeTrack(code: roomCode, trackId: trackId)
         } catch {
-            // idem
         }
     }
 
@@ -100,7 +91,6 @@ public final class PrepViewModel {
         do {
             try await repository.startGame(code: roomCode)
         } catch {
-            // idem
         }
     }
 

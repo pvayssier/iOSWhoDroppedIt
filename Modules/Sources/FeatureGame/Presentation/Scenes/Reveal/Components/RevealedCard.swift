@@ -1,14 +1,7 @@
 import SwiftUI
 import DesignSystem
 
-/// Carte du vrai dropper — part identique aux autres cartes joueur, puis se
-/// retourne pour révéler la **vraie pochette** du titre qui vient d'être joué.
-///
-/// `Animatable` sur `angle` : SwiftUI ré-évalue `body` à chaque frame de
-/// l'interpolation, ce qui permet de basculer la face pile à 90°. Sans ça, la
-/// pochette apparaîtrait en miroir pendant la première moitié du retournement.
 struct RevealedCard: View, Animatable {
-    /// 0° = face joueur, 180° = face pochette. Animé par la vue parente.
     var angle: Double
     var data: DSPlayerCardData
     var pointsDelta: Int
@@ -27,7 +20,6 @@ struct RevealedCard: View, Animatable {
                 .opacity(showsCover ? 0 : 1)
 
             coverFace
-                // Contre-rotation : la face avant serait sinon rendue en miroir.
                 .rotation3DEffect(.degrees(180), axis: (x: 0, y: 1, z: 0))
                 .opacity(showsCover ? 1 : 0)
         }
@@ -37,13 +29,12 @@ struct RevealedCard: View, Animatable {
         .accessibilityLabel("\(data.name) a droppé ce titre, plus \(pointsDelta) points")
     }
 
-    // MARK: - Face pochette
+    // MARK: - Cover face
 
     private var coverFace: some View {
         ZStack {
             cover
 
-            // Scrim : garantit la lisibilité du pseudo quelle que soit la pochette.
             LinearGradient(
                 colors: [.clear, .black.opacity(0.75)],
                 startPoint: .center,
@@ -81,8 +72,6 @@ struct RevealedCard: View, Animatable {
         .shadow(color: DSColors.primary.opacity(0.3), radius: 40, y: 16)
     }
 
-    /// Pochette distante, avec repli sur le visuel vinyle tant qu'elle charge
-    /// (ou si l'URL est absente / l'image indisponible).
     @ViewBuilder
     private var cover: some View {
         if let albumCoverURL {

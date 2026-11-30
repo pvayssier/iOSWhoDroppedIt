@@ -43,5 +43,4 @@ struct RoomUseCaseTests {
     }
 }
 
-/// Erreur locale pour vérifier la propagation (indépendante d'AppError).
 enum AppErrorStub: Error, Equatable { case boom }

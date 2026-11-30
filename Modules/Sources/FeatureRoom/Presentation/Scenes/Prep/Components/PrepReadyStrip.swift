@@ -1,8 +1,6 @@
 import SwiftUI
 import DesignSystem
 
-/// Bandeau "Joueurs prêts" — eyebrow + counter secondary + grille d'avatars.
-/// Chaque avatar est opacity 0.4 si pas prêt, avec badge check sinon.
 struct PrepReadyStrip: View {
     let players: [Player]
     let readyCount: Int

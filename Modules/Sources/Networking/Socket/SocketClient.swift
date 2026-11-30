@@ -2,21 +2,13 @@ import Foundation
 import SocketIO
 import Core
 
-/// Contrat d'un client temps-réel — pensé pour Socket.IO mais l'API ne fuit
-/// pas les types de la lib. La couche Repository des features ne connaît que
-/// ce protocole, jamais SocketIO directement → on peut switcher de transport
-/// (URLSessionWebSocketTask + protocole maison) sans toucher au domain.
 public protocol SocketClient: Sendable {
-    /// Connecte au namespace fourni (ex. "/rooms").
     func connect(namespace: String) async
 
     func disconnect()
 
-    /// Émet un événement avec un payload Encodable.
     func emit<Payload: Encodable & Sendable>(_ event: String, payload: Payload) async throws
 
-    /// S'abonne à un événement et décode le payload.
-    /// Le handler tourne sur le MainActor — safe pour mettre à jour des @Observable.
     func on<Payload: Decodable & Sendable>(
         _ event: String,
         as type: Payload.Type,
@@ -24,10 +16,6 @@ public protocol SocketClient: Sendable {
     )
 }
 
-/// Implémentation Socket.IO.
-///
-/// Le nom évite la collision avec `SocketIO.SocketIOClient` (type de la lib
-/// retourné par `manager.socket(forNamespace:)`).
 public final class LiveSocketClient: SocketClient, @unchecked Sendable {
     private let manager: SocketManager
     private var socket: SocketIO.SocketIOClient?
@@ -35,7 +23,6 @@ public final class LiveSocketClient: SocketClient, @unchecked Sendable {
     private let decoder: JSONDecoder
 
     public init(baseURL: URL, log: Bool = false) {
-        // log: true active le verbose Socket.IO (utile en dev, à éteindre en prod).
         self.manager = SocketManager(
             socketURL: baseURL,
             config: [.log(log), .compress, .reconnects(true)]
@@ -64,8 +51,6 @@ public final class LiveSocketClient: SocketClient, @unchecked Sendable {
     public func emit<Payload: Encodable & Sendable>(_ event: String, payload: Payload) async throws {
         guard let socket else { throw AppError.unknown }
         let data = try encoder.encode(payload)
-        // Socket.IO accepte un dictionnaire JSON-compatible : on re-parse en [String: Any].
-        // C'est le pont obligatoire entre Swift Codable et le format de la lib.
         guard let dict = try JSONSerialization.jsonObject(with: data) as? [String: Any] else {
             throw AppError.decoding
         }

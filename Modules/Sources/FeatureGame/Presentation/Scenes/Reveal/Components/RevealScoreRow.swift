@@ -1,7 +1,6 @@
 import SwiftUI
 import DesignSystem
 
-/// Ligne du scoreboard (rangs 4+). La ligne "vous" est surlignée Primary.
 struct RevealScoreRow: View {
     let entry: ScoreboardEntry
 

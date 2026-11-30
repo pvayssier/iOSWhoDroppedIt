@@ -1,7 +1,6 @@
 import Testing
 @testable import Core
 
-/// Exemple de test Swift Testing — sert de template pour les autres modules.
 @Suite("AppError")
 struct AppErrorTests {
     @Test("userMessage non vide pour tous les cas")

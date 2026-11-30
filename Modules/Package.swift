@@ -1,5 +1,4 @@
 // swift-tools-version: 5.10
-// Package central de WhoDroppedIt iOS.
 
 import PackageDescription
 
@@ -9,22 +8,16 @@ let package = Package(
         .iOS(.v17),
     ],
     products: [
-        // Briques transverses
         .library(name: "Core", targets: ["Core"]),
         .library(name: "DesignSystem", targets: ["DesignSystem"]),
         .library(name: "Networking", targets: ["Networking"]),
         .library(name: "DI", targets: ["DI"]),
 
-        // Features — produits utilisés par l'app target
         .library(name: "FeatureHome", targets: ["FeatureHome"]),
         .library(name: "FeatureRoom", targets: ["FeatureRoom"]),
         .library(name: "FeatureGame", targets: ["FeatureGame"]),
 
         .library(name: "Previews", targets: ["FeatureHomePreviews", "FeatureRoomPreviews", "FeatureGamePreviews"]),
-
-        // NB : les FeatureXxxPreviews ne sont PAS exposés en products → l'app
-        // target ne peut pas les importer. Ils sont visibles uniquement
-        // depuis Xcode (schémas Modules) pour le canvas de preview.
     ],
     dependencies: [
         .package(url: "https://github.com/hmlongco/Factory.git", from: "2.4.0"),
@@ -87,7 +80,6 @@ let package = Package(
 
         // MARK: - Features
 
-        // FeatureHome
         .target(
             name: "FeatureHome",
             dependencies: [
@@ -95,8 +87,6 @@ let package = Package(
                 .product(name: "Factory", package: "Factory"),
             ],
             path: "Sources/FeatureHome",
-            // Previews/ est physiquement nesté ici mais compilé par
-            // FeatureHomePreviews uniquement.
             exclude: ["Previews"]
         ),
         .testTarget(
@@ -116,7 +106,6 @@ let package = Package(
             path: "Sources/FeatureHome/Previews"
         ),
 
-        // FeatureRoom
         .target(
             name: "FeatureRoom",
             dependencies: [
@@ -143,9 +132,6 @@ let package = Package(
             path: "Sources/FeatureRoom/Previews"
         ),
 
-        // FeatureGame — dépend de FeatureRoom car Game/Reveal consomment la
-        // RoomSession + le RoomRepository (vote, nextRound). Couplage naturel :
-        // ce sont deux phases du même cycle de partie.
         .target(
             name: "FeatureGame",
             dependencies: [

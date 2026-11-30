@@ -1,13 +1,6 @@
 import SwiftUI
 import DesignSystem
 
-/// Écran "Règles du jeu" — présenté en `.sheet` depuis la Home.
-///
-/// Parti pris UI : un carrousel paginé (`TabView .page`) pour les 4 étapes,
-/// swipe ludique qui invite au jeu, surmonté d'un titre imposant, avec le
-/// "conseil de pro" isolé dans un bloc distinct fixe en bas, puis le CTA.
-///
-/// Les couleurs sont adaptatives Light/Dark via `DSColors` (dynamic provider).
 public struct RulesView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var selection: Int = 0
@@ -63,13 +56,11 @@ public struct RulesView: View {
                     .tag(index)
             }
         }
-        // Indicateur natif masqué : on le remplace par `pageIndicator`, placé
-        // dans le VStack pour maîtriser l'espacement sous le carrousel.
         .tabViewStyle(.page(indexDisplayMode: .never))
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
-    // MARK: - Page indicator (custom)
+    // MARK: - Page indicator
 
     private var pageIndicator: some View {
         HStack(spacing: DSSpacing.xs) {
@@ -82,7 +73,7 @@ public struct RulesView: View {
         .animation(.spring(response: 0.35, dampingFraction: 0.7), value: selection)
     }
 
-    // MARK: - Pro tip (bloc distinct)
+    // MARK: - Pro tip
 
     private var proTip: some View {
         HStack(alignment: .top, spacing: DSSpacing.s) {
@@ -109,13 +100,12 @@ public struct RulesView: View {
     }
 }
 
-// MARK: - Modèle
+// MARK: - Model
 
-/// Une étape des règles. `bullets` = les puces détaillant l'action.
 struct Rule: Identifiable {
     let id = UUID()
     let step: Int
-    let icon: String   // SF Symbol
+    let icon: String
     let title: String
     let bullets: [String]
 
@@ -159,10 +149,8 @@ struct Rule: Identifiable {
     ]
 }
 
-// MARK: - Sous-vue carte étape
+// MARK: - Step card
 
-/// Carte d'une étape des règles — icône stylisée + titre + puces.
-/// Extraite volontairement pour rester réutilisable et lisible.
 struct RuleCardView: View {
     let rule: Rule
 

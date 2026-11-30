@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// CTA principal — fill Primary, hauteur 56, radius 18, halo coloré.
 public struct DSPrimaryButton: View {
     private let title: String
     private let icon: String?

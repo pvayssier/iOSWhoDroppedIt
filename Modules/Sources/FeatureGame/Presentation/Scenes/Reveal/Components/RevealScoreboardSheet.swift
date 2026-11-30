@@ -1,10 +1,6 @@
 import SwiftUI
 import DesignSystem
 
-/// Bottom sheet du Reveal — podium Top 3 + le reste en liste.
-/// Le bouton "Suivant" est affiché uniquement pour le host.
-/// Quand le pool est épuisé, le serveur émet gameEnded → AppCoordinator route
-/// vers RecapView. Ce sheet ne gère plus cet état de fin.
 struct RevealScoreboardSheet: View {
     let entries: [ScoreboardEntry]
     let isHost: Bool

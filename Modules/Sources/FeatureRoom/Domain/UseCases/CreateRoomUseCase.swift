@@ -1,8 +1,6 @@
 import Foundation
 import Core
 
-/// Use case kept pour les tests/réutilisation future.
-/// LobbyViewModel injecte directement le repository pour simplifier le flow V1.
 public protocol CreateRoomUseCase: Sendable {
     func execute(nickname: String) async throws
 }

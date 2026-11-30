@@ -2,15 +2,12 @@ import Testing
 import Foundation
 @testable import FeatureHome
 
-/// Logique de validation d'entrée du Home (activation des CTA créer/rejoindre).
-/// `.serialized` + snapshot de la clé UserDefaults car le VM persiste le pseudo.
 @MainActor
 @Suite("HomeViewModel", .serialized)
 struct HomeViewModelTests {
 
     private static let nicknameKey = "wdi.nickname"
 
-    /// Restaure la valeur persistée après un test qui a modifié le pseudo.
     private func withCleanNickname(_ body: () -> Void) {
         let original = UserDefaults.standard.string(forKey: Self.nicknameKey)
         defer { UserDefaults.standard.set(original, forKey: Self.nicknameKey) }
@@ -38,7 +35,7 @@ struct HomeViewModelTests {
             vm.nickname = "A"
             #expect(vm.canCreate == false)
 
-            vm.nickname = " A "          // 1 char utile → refusé
+            vm.nickname = " A "
             #expect(vm.canCreate == false)
 
             vm.nickname = "Al"
@@ -60,10 +57,10 @@ struct HomeViewModelTests {
             vm.roomCode = "ABC123"
             #expect(vm.canJoin == true)
 
-            vm.roomCode = "ABC12"        // 5 chars → refusé
+            vm.roomCode = "ABC12"
             #expect(vm.canJoin == false)
 
-            vm.roomCode = "  ABC123  "   // trim → 6 chars → accepté
+            vm.roomCode = "  ABC123  "
             #expect(vm.canJoin == true)
         }
     }

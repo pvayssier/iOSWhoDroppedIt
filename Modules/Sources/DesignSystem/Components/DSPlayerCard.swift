@@ -1,7 +1,5 @@
 import SwiftUI
 
-/// Données rendues par DSPlayerCard — découplées des Entities du Domain.
-/// Les features mappent leur `Player` vers cette struct avant de l'afficher.
 public struct DSPlayerCardData: Equatable, Sendable {
     public let initials: String
     public let name: String
@@ -29,7 +27,6 @@ public enum DSPlayerCardBadge: Equatable, Sendable {
     case wrong
 }
 
-/// Carte joueur carrée, utilisée dans le Lobby, le Game (vote) et le Reveal.
 public struct DSPlayerCard: View {
     private let data: DSPlayerCardData
     private let state: DSPlayerCardState
@@ -136,7 +133,6 @@ public struct DSPlayerCard: View {
     }
 }
 
-/// Variante "Toi" — carte désactivée, dashed border, pour la grille de vote.
 public struct DSYouCard: View {
     private let data: DSPlayerCardData
 

@@ -1,16 +1,5 @@
 import SwiftUI
 
-/// Écran de démarrage animé — prend le relais du launch screen statique iOS
-/// (`UILaunchScreen`), qui lui ne peut rien animer.
-///
-/// Direction "waveform" : un égaliseur 5 barres qui pulse derrière un halo,
-/// puis le wordmark qui monte en fondu.
-///
-/// Purement visuel : c'est l'appelant qui décide combien de temps l'afficher
-/// et comment en sortir (cf. `RootView`).
-///
-/// Accessibilité : sous **Reduce Motion**, rien ne boucle — les barres restent
-/// à leur hauteur de repos et le wordmark est visible d'emblée.
 public struct DSSplash: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.colorScheme) private var colorScheme
@@ -22,9 +11,7 @@ public struct DSSplash: View {
 
     public init() {}
 
-    /// Hauteurs relatives des barres au repos (maquette : 44/72/100/84/56 %).
     private static let barHeights: [CGFloat] = [0.44, 0.72, 1.0, 0.84, 0.56]
-    /// Décalages de phase — sans eux les 5 barres pulseraient à l'unisson.
     private static let barDelays: [Double] = [0, 0.10, 0.20, 0.08, 0.16]
 
     private static let barMaxHeight: CGFloat = 128
@@ -66,7 +53,6 @@ public struct DSSplash: View {
     }
 
     private func startAnimations() {
-        // Sous Reduce Motion on pose l'état final sans jamais l'animer.
         guard !reduceMotion else {
             isEqualizing = true
             showsWordmark = true
@@ -82,8 +68,6 @@ public struct DSSplash: View {
 
     // MARK: - Mark
 
-    /// Le mint de la charte est porté par `accent` en dark et par `secondary`
-    /// en light — d'où la bascule explicite plutôt qu'un token unique.
     private var mint: Color {
         colorScheme == .dark ? DSColors.accent : DSColors.secondary
     }
@@ -180,7 +164,6 @@ public struct DSSplash: View {
                             )
                         )
                         .frame(width: Self.loaderThumb)
-                        // Reduce Motion : une barre partiellement remplie, figée.
                         .offset(x: reduceMotion ? 0 : (loaderRun ? Self.loaderWidth : -Self.loaderThumb))
                         .animation(
                             reduceMotion

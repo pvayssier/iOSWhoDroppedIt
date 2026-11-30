@@ -18,17 +18,15 @@ public final class LobbyViewModel {
 
     @ObservationIgnored @Injected(\.roomRepository) private var repository
 
-    /// Garde-fou : `.onAppear` peut se déclencher plusieurs fois (notamment au
-    /// pop de AddTrackView), or `performInitialAction` émet `room:create` /
-    /// `room:join`. Sans ce flag, chaque retour au Lobby crée une NOUVELLE
-    /// room côté serveur, isolant le host. → bug "host seul dans 5GPWWV".
+    // onAppear fires again when AddTrackView is popped; without this guard the lobby
+    // would emit room:create / room:join a second time and strand the host in a new room.
     @ObservationIgnored private var hasPerformedInitialAction = false
 
     public init(action: LobbyAction) {
         self.action = action
     }
 
-    // MARK: - Lecture session (re-rendu auto via Observation)
+    // MARK: - Session
 
     public var session: RoomSession { repository.session }
 
@@ -65,9 +63,6 @@ public final class LobbyViewModel {
         Task { await performInitialAction() }
     }
 
-    /// Bascule LOBBY → PREPARING pour tout le monde (host only).
-    /// Le serveur broadcast preparationStarted qui déclenche la transition
-    /// vers PrepView côté chaque client via observation de gameState.
     public func startPreparationTapped() async {
         guard isHost, !roomCode.isEmpty, !isStartingPreparation else { return }
         isStartingPreparation = true
@@ -79,7 +74,6 @@ public final class LobbyViewModel {
         }
     }
 
-    /// Change la limite de tracks par joueur (host only, LOBBY phase).
     public func setMaxTracks(_ max: Int) async {
         guard isHost, !roomCode.isEmpty else { return }
         do {
@@ -89,8 +83,6 @@ public final class LobbyViewModel {
         }
     }
 
-    /// True si la Room est déjà en phase preparing (retour visuel depuis Prep).
-    /// La LobbyView affiche alors "Reprendre la préparation" au lieu de "Commencer".
     public var isPreparingPhase: Bool {
         session.gameState == .preparing
     }
@@ -102,9 +94,6 @@ public final class LobbyViewModel {
         repository.session.lastError = nil
     }
 
-    /// Quitte explicitement la room côté serveur (back button).
-    /// Best-effort : si le WS échoue, on dégage quand même côté client pour
-    /// pas bloquer la navigation. Le serveur cleanupera au pire au disconnect.
     public func leaveRoom() async {
         try? await repository.leaveRoom()
     }
@@ -125,8 +114,6 @@ public final class LobbyViewModel {
             case .join(let code, let nickname):
                 try await repository.joinRoom(code: code, nickname: nickname)
             case .replay:
-                // Pas d'emit : la session a déjà été pré-remplie par
-                // room:replayReady au moment où le user a tap "Rejouer" sur Recap.
                 break
             }
         } catch {

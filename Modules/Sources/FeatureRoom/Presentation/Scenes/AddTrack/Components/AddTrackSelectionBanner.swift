@@ -1,8 +1,6 @@
 import SwiftUI
 import DesignSystem
 
-/// Bannière qui informe le joueur que sa sélection est verrouillée.
-/// Apparaît dès qu'une track est sélectionnée.
 struct AddTrackSelectionBanner: View {
     var body: some View {
         HStack(spacing: DSSpacing.s) {

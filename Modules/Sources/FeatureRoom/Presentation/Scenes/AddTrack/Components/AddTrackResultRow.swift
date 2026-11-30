@@ -1,13 +1,10 @@
 import SwiftUI
 import DesignSystem
 
-/// Ligne de résultat — 4 états visuels : déjà prise (verrouillée), sélectionnée,
-/// grisée (une autre est sélectionnée), normale.
 struct AddTrackResultRow: View {
     let track: Track
     let isSelected: Bool
     let hasSelection: Bool
-    /// Déjà choisie par un joueur de la room (moi compris) → non sélectionnable.
     let isTaken: Bool
     let onTap: () -> Void
 

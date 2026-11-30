@@ -7,12 +7,9 @@ struct RoomSnapshotDTO: Decodable, Sendable {
     let hostSocketId: String?
     let players: [PlayerDTO]
     let maxTracksPerPlayer: Int?
-    /// Présent quand on rejoint une room déjà en préparation.
     let takenTracks: [TakenTrackDTO]?
 }
 
-/// Identité d'une track déjà choisie dans la room, tous joueurs confondus.
-/// Sert uniquement à griser la recherche — ne révèle jamais QUI l'a ajoutée.
 struct TakenTrackDTO: Decodable, Sendable {
     let trackId: String
     let providerTrackId: String?
@@ -52,9 +49,7 @@ struct TrackPlayingDTO: Decodable, Sendable {
     let title: String
     let artist: String
     let albumCover: String?
-    /// Per-recipient flag : true si LE socket actuel est le dropper.
     let isYours: Bool?
-    /// Total de votes attendus pour ce round (= players - 1, le dropper exclu).
     let expectedVotes: Int?
 }
 
@@ -66,9 +61,7 @@ struct VoteUpdateDTO: Decodable, Sendable {
 struct RevealDTO: Decodable, Sendable {
     let trackId: String
     let ownerSocketId: String
-    /// voterSocketId → votedForSocketId
     let votes: [String: String]
-    /// socketId → delta de score
     let deltas: [String: Int]
     let scores: [PlayerScoreDTO]
 }

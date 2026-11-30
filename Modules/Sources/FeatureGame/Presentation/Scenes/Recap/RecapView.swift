@@ -3,13 +3,6 @@ import Core
 import DesignSystem
 import FeatureRoom
 
-/// Écran de fin de partie — header + podium (si ≥ 3 joueurs) + classement complet + 2 CTAs.
-///
-/// "Accueil" → quitte la room et retourne au Home.
-/// "Rejouer" → demande au serveur d'initier (ou rejoindre) une nouvelle
-/// room de replay. Quand le serveur ack via room:replayReady, la session
-/// pointe sur la nouvelle room → la View bubble up vers AppCoordinator pour
-/// router vers le Lobby de la nouvelle room.
 public struct RecapView: View {
     @State private var viewModel: RecapViewModel
     let onGoHome: () -> Void
@@ -41,8 +34,6 @@ public struct RecapView: View {
                                 localNickname: viewModel.localNickname
                             )
                         }
-                        // Classement complet — toujours visible quel que soit le nombre
-                        // de joueurs. Évite l'écran "milieu vide" quand on est 2 ou 3.
                         RecapStandings(
                             entries: viewModel.finalScores,
                             startRank: 1,
@@ -56,8 +47,6 @@ public struct RecapView: View {
                 }
             }
         }
-        // Boutons en safeAreaInset : garantit la visibilité au-dessus du home
-        // indicator + push le ScrollView vers le haut automatiquement.
         .safeAreaInset(edge: .bottom) {
             bottomActions
                 .padding(.horizontal, DSSpacing.m)
@@ -66,7 +55,6 @@ public struct RecapView: View {
                 .background(DSColors.background.opacity(0.0))
         }
         .navigationBarHidden(true)
-        // Replay ack par le serveur → la session pointe sur une nouvelle room.
         .onChange(of: viewModel.hasReplayReady) { _, ready in
             guard ready, let code = viewModel.newReplayCode else { return }
             onReplayReady(code)
@@ -111,8 +99,6 @@ public struct RecapView: View {
         }
     }
 
-    /// Ratio Accueil : Rejouer = 1 : 1.4 (= maquette)
-    /// On utilise GeometryReader pour figer les largeurs exactes.
     private var bottomActions: some View {
         GeometryReader { geo in
             let totalWidth = geo.size.width

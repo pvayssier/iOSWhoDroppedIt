@@ -16,7 +16,6 @@ public final class GameCoordinator: Coordinator {
     public init() {}
 
     public func showReveal() {
-        // Évite les doublons si l'event reveal arrive plusieurs fois.
         guard path.isEmpty else { return }
         path.append(GameRoute.reveal)
     }

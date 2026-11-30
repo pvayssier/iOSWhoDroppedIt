@@ -1,7 +1,5 @@
 import SwiftUI
 
-/// Container "glass morphism" — fond translucide + blur + bordure subtile.
-/// Reproduit le pattern <Glass> du handoff.
 public struct DSGlassCard<Content: View>: View {
     private let radius: CGFloat
     private let content: () -> Content

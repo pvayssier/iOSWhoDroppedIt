@@ -23,22 +23,17 @@ public final class RevealViewModel {
     public var reveal: RoundReveal? { session.currentReveal }
     public var localNickname: String? { session.localNickname }
 
-    /// Titre du round qu'on vient de jouer — porte la pochette affichée sur la
-    /// carte du dropper. Reçu via `room:trackPlaying` et conservé pendant tout
-    /// le reveal (seul `gameEnded` le remet à nil).
     public var track: PlayingTrackInfo? { session.currentTrack }
 
-    /// Le dropper révélé (Player complet depuis la room).
     public var dropper: Player? {
         guard let id = reveal?.ownerSocketId else { return nil }
         return session.room?.players.first { $0.socketId == id }
     }
 
-    /// Le joueur LOCAL a-t-il bien voté ?
     public var localGuessedCorrectly: Bool? {
         guard let me = session.room?.players.first(where: { $0.nickname == localNickname }),
               let myVote = reveal?.votes[me.socketId] else {
-            return nil // dropper ou n'a pas voté
+            return nil
         }
         return myVote == reveal?.ownerSocketId
     }

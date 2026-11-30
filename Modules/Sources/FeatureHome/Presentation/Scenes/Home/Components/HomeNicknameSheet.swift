@@ -2,13 +2,10 @@ import SwiftUI
 import DesignSystem
 import DI
 
-/// Sheet d'édition du pseudo, présentée depuis HomeView.
-/// Tant qu'on n'a pas d'auth, c'est le seul moyen de changer son pseudo.
 struct HomeNicknameSheet: View {
     @Bindable var viewModel: HomeViewModel
     @Environment(\.dismiss) private var dismiss
 
-    /// Override du thème (Système/Clair/Sombre) — partagé avec RootView via AppStorage.
     @AppStorage(AppTheme.storageKey) private var theme: AppTheme = .system
 
     var body: some View {
@@ -34,7 +31,6 @@ struct HomeNicknameSheet: View {
         .background(DSColors.background)
     }
 
-    /// Sélecteur de thème — override immédiat du réglage système.
     private var themePicker: some View {
         VStack(alignment: .leading, spacing: DSSpacing.xs) {
             DSEyebrow("Thème")
@@ -48,8 +44,6 @@ struct HomeNicknameSheet: View {
     }
 
     #if DEBUG
-    /// Bascule dev (localhost) / prod (cloud) — visible en DEBUG uniquement.
-    /// Prend effet au prochain lancement (l'env est figé au bootstrap).
     @State private var useProduction: Bool = DebugBackend.useProduction
 
     private var debugBackendToggle: some View {

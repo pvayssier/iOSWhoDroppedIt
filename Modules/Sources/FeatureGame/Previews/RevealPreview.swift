@@ -4,9 +4,6 @@ import FeatureGame
 import FeatureRoom
 
 // MARK: - Reveal Previews
-//
-// Le mock pré-remplit la session avec un RoundReveal complet (voté + scoré).
-// Édite `RoomMocks.sampleReveal` pour changer le dropper, les votes ou les scores.
 
 #Preview("Reveal — Bien deviné") {
     let room = RoomMocks.sampleRoom()
@@ -28,7 +25,7 @@ import FeatureRoom
     Container.shared.roomRepository.register {
         let mock = MockRoomRepository(initialState: .revealing(
             room: room,
-            reveal: RoomMocks.sampleReveal(ownerSocketId: "p-004")  // Sam a drop
+            reveal: RoomMocks.sampleReveal(ownerSocketId: "p-004")
         ))
         mock.session.setLocalNickname("Marco")
         return mock
@@ -46,7 +43,6 @@ import FeatureRoom
             finalScores: RoomMocks.sampleFinalScores()
         ))
         mock.session.setLocalNickname("Toi")
-        // On garde aussi le dernier reveal pour rendre la grille + les badges
         mock.session.setCurrentReveal(RoomMocks.sampleReveal(ownerSocketId: "p-004"))
         return mock
     }

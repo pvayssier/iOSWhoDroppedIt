@@ -3,9 +3,6 @@ import Factory
 import FeatureRoom
 
 // MARK: - Prep Previews
-//
-// Chaque variant enregistre un MockRoomRepository pré-rempli avec un état
-// PREPARING configuré. Édite les params pour changer le scénario.
 
 #Preview("Prep — Guest 0/3, personne prêt") {
     let room = RoomMocks.sampleRoomWithReadyMap(readyIndexes: [], maxTracksPerPlayer: 3)

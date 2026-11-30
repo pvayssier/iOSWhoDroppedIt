@@ -42,13 +42,7 @@ public struct RevealView: View {
         }
         .navigationBarHidden(true)
         .onAppear { runFlip() }
-        // Manche suivante : la vue peut être réutilisée, on rejoue donc le
-        // retournement à chaque nouveau titre révélé.
         .onChange(of: viewModel.reveal?.trackId) { _, _ in runFlip() }
-        // Note : la transition vers Recap quand gameEnded arrive n'est PAS
-        // déclenchée ici. C'est GameFeatureView qui observe
-        // session.gameState == .ended et bubble up vers AppCoordinator —
-        // ce qui ferme proprement le NavigationStack interne du Game.
         .alert("Erreur", isPresented: errorBinding) {
             Button("OK") { viewModel.clearError() }
         } message: {
@@ -56,9 +50,6 @@ public struct RevealView: View {
         }
     }
 
-    /// Laisse le temps de lire « C'était X qui a drop » avant de retourner la
-    /// carte sur la pochette. `dampingFraction` haut = quasi pas de rebond,
-    /// sinon la carte repasserait sous les 180° et remontrerait la face joueur.
     private func runFlip() {
         revealedFlipped = false
         withAnimation(.spring(response: 0.6, dampingFraction: 0.85).delay(0.4)) {
@@ -130,10 +121,6 @@ public struct RevealView: View {
         let badge: DSPlayerCardBadge?
     }
 
-    /// Pour chaque player, calcule s'il est dropper + un badge correct/wrong
-    /// si lui-même est le joueur local et qu'on a voté (UX feedback immédiat).
-    /// On peut aussi badger TOUS les joueurs qui ont voté (correct/wrong) —
-    /// pour l'instant on garde simple : badge uniquement sur la carte qu'on a votée.
     private var playersWithMeta: [PlayerMeta] {
         guard let players = viewModel.session.room?.players, let reveal = viewModel.reveal else {
             return []
@@ -145,7 +132,6 @@ public struct RevealView: View {
             let isDropper = player.socketId == reveal.ownerSocketId
             var badge: DSPlayerCardBadge? = nil
             if let voted = myVote, voted == player.socketId, !isDropper {
-                // J'ai voté pour ce joueur qui n'est pas le dropper → wrong
                 badge = .wrong
             }
             return PlayerMeta(player: player, idx: idx, isDropper: isDropper, badge: badge)

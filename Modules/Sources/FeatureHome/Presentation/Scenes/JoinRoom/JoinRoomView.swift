@@ -1,9 +1,6 @@
 import SwiftUI
 import DesignSystem
 
-/// Scène secondaire — saisie du code + pseudo pour rejoindre.
-/// Réutilise le HomeViewModel pour le binding pseudo (cohérent : on ne re-saisit
-/// pas son pseudo entre Home et JoinRoom).
 public struct JoinRoomView: View {
     @Bindable var viewModel: HomeViewModel
     let coordinator: HomeCoordinator

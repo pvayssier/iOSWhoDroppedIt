@@ -32,7 +32,7 @@ struct LobbyViewModelTests {
         mock.session.setLocalNickname("Bob")
 
         let vm = LobbyViewModel(action: .join(code: "ABC123", nickname: "Bob"))
-        #expect(vm.isHost == false)   // Bob n'est pas le premier
+        #expect(vm.isHost == false)
 
         mock.session.setLocalNickname("Alice")
         #expect(vm.isHost == true)
@@ -82,7 +82,7 @@ struct LobbyViewModelTests {
         let vm = LobbyViewModel(action: .create(nickname: "Bob"))
 
         vm.onAppear()
-        vm.onAppear()   // 2e appel doit être ignoré (guard)
+        vm.onAppear()
 
         await waitUntil { mock.createdNicknames.count >= 1 }
 

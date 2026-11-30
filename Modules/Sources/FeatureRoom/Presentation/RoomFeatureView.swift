@@ -1,7 +1,6 @@
 import SwiftUI
 import Core
 
-/// Surface publique de la feature Room.
 public struct RoomFeatureView: View {
     @State private var coordinator: RoomCoordinator
     private let initialAction: LobbyAction

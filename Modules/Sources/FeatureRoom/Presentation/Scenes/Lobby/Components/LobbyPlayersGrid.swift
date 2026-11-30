@@ -1,8 +1,6 @@
 import SwiftUI
 import DesignSystem
 
-/// Grille des joueurs présents dans la room.
-/// On reçoit la liste depuis l'extérieur pour rester pure View (testable in isolation).
 struct LobbyPlayersGrid: View {
     let players: [Player]
 

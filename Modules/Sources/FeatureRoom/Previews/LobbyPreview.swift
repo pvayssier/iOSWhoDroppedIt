@@ -3,12 +3,6 @@ import Factory
 import FeatureRoom
 
 // MARK: - Lobby Previews
-//
-// Chaque preview enregistre son MockRoomRepository en singleton du Container
-// Factory. Le LobbyViewModel injecté lira la session pré-remplie par le mock.
-//
-// Pour modifier les données : édite directement RoomMocks.swift OU passe une
-// `Room` custom en paramètre du MockRoomRepository.
 
 #Preview("Lobby — Ready (6 joueurs)") {
     Container.shared.roomRepository.register {
@@ -23,7 +17,7 @@ import FeatureRoom
     let room = RoomMocks.sampleRoom(players: RoomMocks.twoPlayers)
     Container.shared.roomRepository.register {
         let mock = MockRoomRepository(initialState: .ready(room: room))
-        mock.session.setTrackCount(0)  // override pour voir "Lancer" disabled
+        mock.session.setTrackCount(0)
         return mock
     }
     NavigationStack {

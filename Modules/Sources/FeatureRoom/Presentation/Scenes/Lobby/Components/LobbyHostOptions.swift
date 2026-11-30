@@ -1,11 +1,6 @@
 import SwiftUI
 import DesignSystem
 
-/// Réglages host du Lobby.
-///
-/// Seul "Musiques par joueur" est réellement configurable, donc c'est le seul
-/// réglage affiché : montrer des lignes figées ("Catégorie imposée", "Chrono de
-/// vote") laissait croire à des options désactivées plutôt qu'absentes.
 struct LobbyHostOptions: View {
     let isHost: Bool
     let maxTracksPerPlayer: Int
@@ -24,7 +19,6 @@ struct LobbyHostOptions: View {
         }
     }
 
-    /// Ligne "Musiques par joueur" — pickable pour le host, read-only pour les autres.
     @ViewBuilder
     private var maxTracksRow: some View {
         if isHost {
@@ -65,8 +59,6 @@ struct LobbyHostOptions: View {
     }
 }
 
-/// Ligne read-only — utilisée pour les joueurs non-host, qui voient le réglage
-/// choisi par le host sans pouvoir y toucher.
 private struct OptionRow: View {
     let label: String
     let value: String

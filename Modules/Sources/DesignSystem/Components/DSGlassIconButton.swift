@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// Bouton circulaire en ultraThinMaterial — utilisé en top bar des écrans.
 public struct DSGlassIconButton: View {
     private let systemImage: String
     private let size: CGFloat

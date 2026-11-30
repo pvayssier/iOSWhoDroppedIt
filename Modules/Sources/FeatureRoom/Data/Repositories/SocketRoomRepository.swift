@@ -102,7 +102,7 @@ public final class SocketRoomRepository: RoomRepository {
         try await socket.emit("room:replay", payload: ReplayPayloadDTO(code: oldCode))
     }
 
-    // MARK: - Inbound — mise à jour de la session
+    // MARK: - Inbound
 
     private func registerHandlers() {
         let session = self.session
@@ -115,8 +115,6 @@ public final class SocketRoomRepository: RoomRepository {
         socket.on("room:joined", as: RoomSnapshotDTO.self) { dto in
             session.room = RoomMapper.map(dto)
             session.maxTracksPerPlayer = dto.maxTracksPerPlayer ?? 3
-            // Rejoindre une room déjà en préparation : on récupère les tracks
-            // déjà prises pour ne pas les reproposer dans la recherche.
             if let keys = RoomMapper.takenKeys(dto.takenTracks) {
                 session.setTakenTrackKeys(keys)
             }
@@ -146,7 +144,6 @@ public final class SocketRoomRepository: RoomRepository {
             )
         }
 
-        // Preparation phase
         socket.on("room:maxTracksUpdated", as: MaxTracksUpdatedDTO.self) { dto in
             session.maxTracksPerPlayer = dto.maxTracksPerPlayer
             if let current = session.room {
@@ -186,14 +183,12 @@ public final class SocketRoomRepository: RoomRepository {
             }
         }
         socket.on("room:myTracks", as: MyTracksDTO.self) { dto in
-            // Filtrage : ignore les tracks sans previewURL valide.
             session.myTracks = dto.tracks.compactMap(RoomMapper.map)
         }
         socket.on("room:playerReadyChanged", as: PlayerReadyChangedDTO.self) { dto in
             session.setPlayerReady(socketId: dto.socketId, isReady: dto.isReady)
         }
 
-        // Game phase
         socket.on("room:gameStarted", as: GameStartedDTO.self) { dto in
             session.gameState = .voting
             if let current = session.room {
@@ -239,7 +234,6 @@ public final class SocketRoomRepository: RoomRepository {
             session.currentTrack = nil
         }
 
-        // Replay
         socket.on("room:replayReady", as: RoomSnapshotDTO.self) { dto in
             let savedNickname = session.localNickname
             session.reset()

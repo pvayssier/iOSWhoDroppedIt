@@ -7,8 +7,6 @@ public extension Container {
         self { @MainActor in
             SocketRoomRepository(socket: self.socketClient())
         }
-        // Singleton : la connexion socket + la session sont partagées entre
-        // toutes les ViewModels qui en dépendent (Lobby, Search, Game).
         .singleton
     }
 

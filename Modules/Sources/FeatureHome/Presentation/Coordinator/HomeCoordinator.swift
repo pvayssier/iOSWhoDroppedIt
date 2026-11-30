@@ -12,7 +12,6 @@ public final class HomeCoordinator: Coordinator {
 
     public var path = NavigationPath()
 
-    /// Bubble up vers AppCoordinator pour les transitions de feature.
     public var onCreateRoom: ((_ nickname: String) -> Void)?
     public var onJoinRoom: ((_ code: String, _ nickname: String) -> Void)?
 

@@ -3,7 +3,6 @@ import Factory
 import FeatureRoom
 @testable import FeatureGame
 
-/// Mock du `RoomRepository` (défini dans FeatureRoom) pour piloter les VMs de jeu.
 @MainActor
 final class MockRoomRepository: RoomRepository {
     let session = RoomSession()

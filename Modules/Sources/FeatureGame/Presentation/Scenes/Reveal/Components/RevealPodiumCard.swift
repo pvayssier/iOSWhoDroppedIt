@@ -1,8 +1,6 @@
 import SwiftUI
 import DesignSystem
 
-/// Carte du podium (top 3) du scoreboard.
-/// rank=1 = surlignée Primary, autres = neutre.
 struct RevealPodiumCard: View {
     let entry: ScoreboardEntry
 

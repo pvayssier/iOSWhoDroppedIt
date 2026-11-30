@@ -19,7 +19,7 @@ struct ScoreboardEntryTests {
     func hue() {
         #expect(entry(rank: 0, name: "x").hue == 0)
         #expect(entry(rank: 1, name: "x").hue == 67)
-        #expect(entry(rank: 6, name: "x").hue == Double((6 * 67) % 360)) // 42
+        #expect(entry(rank: 6, name: "x").hue == Double((6 * 67) % 360))
     }
 
     @Test("id == socketId")

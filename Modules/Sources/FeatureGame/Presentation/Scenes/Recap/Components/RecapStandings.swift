@@ -2,9 +2,6 @@ import SwiftUI
 import DesignSystem
 import FeatureRoom
 
-/// Liste classée des joueurs.
-/// Peut afficher tout le monde (rank 1+) en mode "classement complet" ou
-/// uniquement les rangs hors podium (4+) en mode "compagnon du podium".
 struct RecapStandings: View {
     let entries: [PlayerScore]
     let startRank: Int

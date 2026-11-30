@@ -1,7 +1,6 @@
 import SwiftUI
 import DesignSystem
 
-/// Section "Mes musiques" — eyebrow + counter + liste de slots (remplis/vides).
 struct PrepMyTracksSection: View {
     let slots: [PrepSlot]
     let filledCount: Int

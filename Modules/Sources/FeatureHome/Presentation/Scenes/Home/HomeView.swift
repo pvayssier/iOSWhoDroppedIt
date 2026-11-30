@@ -47,8 +47,6 @@ public struct HomeView: View {
         }
     }
 
-    /// La sheet profil accueille le sélecteur de thème (+ un toggle Dev/Prod en
-    /// DEBUG) → hauteur ajustée en conséquence.
     private var nicknameSheetDetents: Set<PresentationDetent> {
         #if DEBUG
         [.height(500)]
@@ -57,7 +55,7 @@ public struct HomeView: View {
         #endif
     }
 
-    // MARK: - Inline sections (trop courtes pour mériter un Component)
+    // MARK: - Inline sections
 
     private var topBar: some View {
         HStack {
@@ -95,7 +93,6 @@ public struct HomeView: View {
 
     private var ctaStack: some View {
         VStack(spacing: DSSpacing.s) {
-            // Créer
             Button {
                 coordinator.onCreateRoom?(viewModel.sanitizedNickname)
             } label: {
@@ -111,7 +108,6 @@ public struct HomeView: View {
             .disabled(!viewModel.canCreate)
             .opacity(viewModel.canCreate ? 1 : 0.5)
 
-            // Rejoindre
             Button { coordinator.showJoinRoom() } label: {
                 HomeCTACard(
                     title: "Rejoindre",
@@ -125,7 +121,6 @@ public struct HomeView: View {
                 )
             }
 
-            // Règles (ghost)
             Button { showsRulesSheet = true } label: {
                 HStack(spacing: DSSpacing.s) {
                     Image(systemName: "questionmark.circle")

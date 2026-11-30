@@ -1,13 +1,10 @@
 import Foundation
 @testable import FeatureRoom
 
-/// Mock du `RoomRepository` — enregistre les appels et expose une `RoomSession`
-/// mutable pour piloter les propriétés dérivées des ViewModels.
 @MainActor
 final class MockRoomRepository: RoomRepository {
     let session = RoomSession()
 
-    // Compteurs / enregistrements
     private(set) var connectCount = 0
     private(set) var disconnectCount = 0
     private(set) var createdNicknames: [String] = []
@@ -23,7 +20,6 @@ final class MockRoomRepository: RoomRepository {
     private(set) var nextRoundCodes: [String] = []
     private(set) var replayCodes: [String] = []
 
-    /// Si défini, toutes les méthodes `throws` lèvent cette erreur.
     var errorToThrow: Error?
 
     private func throwIfNeeded() throws {

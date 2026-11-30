@@ -1,7 +1,6 @@
 import SwiftUI
 import DesignSystem
 
-/// Slot vide dashed dans "Mes musiques" — tap → ouvre sheet Search.
 struct PrepEmptySlot: View {
     let onTap: () -> Void
 

@@ -3,10 +3,6 @@ import Factory
 import FeatureRoom
 
 // MARK: - AddTrack Previews
-//
-// On enregistre un MockMusicSearchRepository qui retourne RoomMocks.sampleTracks
-// avec un filtrage naïf sur la query. Tape dans la search bar du preview pour
-// voir le filtrage en direct.
 
 #Preview("AddTrack — Idle (vide)") {
     Container.shared.musicSearchRepository.register {

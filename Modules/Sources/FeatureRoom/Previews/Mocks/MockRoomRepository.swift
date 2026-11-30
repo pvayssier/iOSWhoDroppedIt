@@ -9,13 +9,11 @@ public final class MockRoomRepository: RoomRepository {
         case connecting
         case ready(room: Room)
         case failed(message: String)
-        /// Phase préparation : myTracks + maxTracksPerPlayer + ready map optionnelle.
         case preparing(
             room: Room,
             myTracks: [Track],
             maxTracksPerPlayer: Int
         )
-        /// Round de vote en cours.
         case voting(room: Room, track: PlayingTrackInfo, isLocalDropper: Bool, voteCount: Int, expectedVotes: Int)
         case revealing(room: Room, reveal: RoundReveal)
         case ended(room: Room, finalScores: [PlayerScore])
@@ -28,7 +26,7 @@ public final class MockRoomRepository: RoomRepository {
         applyInitial(initialState)
     }
 
-    public func connect() async { /* noop */ }
+    public func connect() async {  }
     public func disconnect() { session.reset() }
 
     public func createRoom(nickname: String) async throws {
@@ -61,11 +59,8 @@ public final class MockRoomRepository: RoomRepository {
 
     public func addTrack(_ track: TrackIngestionPayload, code: String) async throws {
         session.incrementTrackCount()
-        // Simule le room:myTracks : ajoute une entrée factice à myTracks
         var newList = session.myTracks
         let trackId = track.providerTrackId ?? track.isrc ?? UUID().uuidString
-        // Simule aussi le snapshot serveur : la track devient indisponible
-        // pour tout le monde dans la recherche.
         session.setTakenTrackKeys(
             Array(session.takenTrackKeys) + [trackId, track.isrc].compactMap { $0 }
         )
@@ -112,7 +107,6 @@ public final class MockRoomRepository: RoomRepository {
     }
 
     public func requestReplay(oldCode: String) async throws {
-        // No-op mock : à raffiner si on veut prévisualiser le replay.
     }
 
     // MARK: - Private

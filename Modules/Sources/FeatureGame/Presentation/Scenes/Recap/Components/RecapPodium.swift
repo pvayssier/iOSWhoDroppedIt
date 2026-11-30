@@ -2,10 +2,7 @@ import SwiftUI
 import DesignSystem
 import FeatureRoom
 
-/// Podium 2/1/3 avec barres de hauteur dégressive.
-/// Le rang 1 (centre) est plus grand + couronne + halo Primary.
 struct RecapPodium: View {
-    /// Doit avoir au moins 3 entrées (les 3 premiers). Sinon ne s'affiche pas.
     let topThree: [PlayerScore]
     let localNickname: String?
 
@@ -13,7 +10,6 @@ struct RecapPodium: View {
         guard topThree.count >= 3 else {
             return AnyView(EmptyView())
         }
-        // Ordre visuel : 2e (gauche), 1er (centre), 3e (droite)
         let ordered: [(score: PlayerScore, rank: Int, height: CGFloat)] = [
             (topThree[1], 2, 104),
             (topThree[0], 1, 140),
@@ -83,7 +79,6 @@ private struct PodiumColumn: View {
                 .foregroundStyle(DSColors.primary)
                 .padding(.bottom, DSSpacing.xs)
 
-            // Barre de podium
             ZStack(alignment: .top) {
                 RoundedRectangle(cornerRadius: 14, style: .continuous)
                     .fill(

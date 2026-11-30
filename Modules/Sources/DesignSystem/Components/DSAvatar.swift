@@ -1,7 +1,5 @@
 import SwiftUI
 
-/// Avatar circulaire avec initiales + gradient personnalisé par "hue".
-/// Permet à chaque joueur d'avoir une couleur stable sans assets graphiques.
 public struct DSAvatar: View {
     private let initials: String
     private let size: CGFloat

@@ -2,8 +2,6 @@ import SwiftUI
 import FeatureRoom
 import DesignSystem
 
-/// Grille de vote — alimentée par les vrais players de la RoomSession.
-/// La carte du joueur local est remplacée par DSYouCard (non votable).
 struct GamePlayerGrid: View {
     let players: [Player]
     let localNickname: String?

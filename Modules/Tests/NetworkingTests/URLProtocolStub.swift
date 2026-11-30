@@ -1,10 +1,5 @@
 import Foundation
 
-/// `URLProtocol` d'interception pour tester `URLSessionHTTPClient` sans réseau.
-/// Enregistre la dernière requête émise et renvoie une réponse configurée.
-///
-/// Les suites qui l'utilisent tournent en `.serialized` : l'état statique
-/// (stub / lastRequest) est partagé, donc pas d'exécution parallèle.
 final class URLProtocolStub: URLProtocol {
     struct Stub {
         var data: Data = Data()
@@ -20,7 +15,6 @@ final class URLProtocolStub: URLProtocol {
         lastRequest = nil
     }
 
-    /// Fabrique une session isolée branchée sur ce protocole.
     static func makeSession() -> URLSession {
         let config = URLSessionConfiguration.ephemeral
         config.protocolClasses = [URLProtocolStub.self]

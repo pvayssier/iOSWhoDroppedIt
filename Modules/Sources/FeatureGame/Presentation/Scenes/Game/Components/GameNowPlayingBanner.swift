@@ -2,7 +2,6 @@ import SwiftUI
 import Core
 import DesignSystem
 
-/// Bandeau "now playing" en bas de l'écran Game — glass card avec bouton play/pause host.
 struct GameNowPlayingBanner: View {
     let track: PlayingTrackInfo
     let elapsedSec: Int

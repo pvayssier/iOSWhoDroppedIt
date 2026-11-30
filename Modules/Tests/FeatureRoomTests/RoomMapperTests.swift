@@ -19,12 +19,12 @@ struct RoomMapperTests {
         let room = RoomMapper.map(dto)
 
         #expect(room.code == "ABC123")
-        #expect(room.hostSocketId == "")            // nil → ""
-        #expect(room.maxTracksPerPlayer == 3)       // nil → 3
-        #expect(room.status == .lobby)              // défaut
+        #expect(room.hostSocketId == "")
+        #expect(room.maxTracksPerPlayer == 3)
+        #expect(room.status == .lobby)
         #expect(room.players.count == 1)
-        #expect(room.players[0].score == 0)         // nil → 0
-        #expect(room.players[0].isReady == false)   // nil → false
+        #expect(room.players[0].score == 0)
+        #expect(room.players[0].isReady == false)
     }
 
     @Test("RoomSnapshot → Room conserve le status fourni")

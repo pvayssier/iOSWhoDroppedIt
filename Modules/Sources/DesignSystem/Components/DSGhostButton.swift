@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// Bouton ghost — bordure stroke, fond transparent.
 public struct DSGhostButton: View {
     private let title: String
     private let action: () -> Void

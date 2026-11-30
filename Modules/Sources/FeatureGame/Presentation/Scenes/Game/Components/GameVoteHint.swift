@@ -1,7 +1,6 @@
 import SwiftUI
 import DesignSystem
 
-/// Bannière info qui confirme le vote courant.
 struct GameVoteHint: View {
     let votedPlayerName: String?
 

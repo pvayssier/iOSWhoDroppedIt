@@ -66,7 +66,6 @@ struct PrepViewModelTests {
         let mock = TestContainer.registerRoom(MockRoomRepository())
         let host = "h"
 
-        // Un non-host non prêt → false
         mock.session.setRoom(Room(code: "ABC123", hostSocketId: host, players: [
             Player(socketId: host, nickname: "Host", isReady: false),
             Player(socketId: "s1", nickname: "Bob", isReady: true),
@@ -75,7 +74,6 @@ struct PrepViewModelTests {
         let vm = PrepViewModel(roomCode: "ABC123", isHost: true)
         #expect(vm.allNonHostReady == false)
 
-        // Tous les non-hosts prêts → true
         mock.session.setPlayerReady(socketId: "s2", isReady: true)
         #expect(vm.allNonHostReady == true)
     }
@@ -120,7 +118,7 @@ struct PrepViewModelTests {
         await vm.toggleReady()
 
         #expect(mock.setReadyCalls.count == 1)
-        #expect(mock.setReadyCalls.first?.isReady == true)  // inverse de false
+        #expect(mock.setReadyCalls.first?.isReady == true)
     }
 
     @Test("startGameTapped bloqué tant que les non-hosts ne sont pas prêts")

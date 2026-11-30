@@ -1,9 +1,5 @@
 import SwiftUI
 
-/// Pochette stylisée (effet vinyle) — utilisée comme placeholder quand on n'a
-/// pas d'image distante OU comme révélation dans le Reveal.
-/// Si tu veux afficher l'AlbumArt RÉELLE renvoyée par l'API, utilise
-/// `AsyncImage(url:)` directement dans la View.
 public struct DSAlbumArt: View {
     private let size: CGFloat
     private let hue: Double
@@ -15,7 +11,6 @@ public struct DSAlbumArt: View {
 
     public var body: some View {
         ZStack {
-            // Fond vinyle
             LinearGradient(
                 colors: [
                     Color(hue: hue / 360, saturation: 0.8, brightness: 0.6),
@@ -25,7 +20,6 @@ public struct DSAlbumArt: View {
                 endPoint: .bottomTrailing
             )
 
-            // Disque central
             Circle()
                 .fill(RadialGradient(
                     colors: [
@@ -38,7 +32,6 @@ public struct DSAlbumArt: View {
                 ))
                 .frame(width: size * 0.5, height: size * 0.5)
 
-            // Trou central
             Circle()
                 .fill(Color(red: 0.05, green: 0.04, blue: 0.08))
                 .frame(width: size * 0.15, height: size * 0.15)

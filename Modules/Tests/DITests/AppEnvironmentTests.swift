@@ -2,9 +2,6 @@ import Testing
 import Foundation
 @testable import DI
 
-/// Couvre la logique de sélection d'environnement dev/prod ajoutée pour pouvoir
-/// basculer le backend cloud. `.serialized` car les cas DEBUG mutent l'override
-/// persisté (UserDefaults partagé).
 @Suite("AppEnvironment", .serialized)
 struct AppEnvironmentTests {
 

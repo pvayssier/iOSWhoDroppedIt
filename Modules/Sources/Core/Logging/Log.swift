@@ -1,13 +1,6 @@
 import Foundation
 import OSLog
 
-/// Façade autour de `os.Logger` — permet de centraliser le sous-système
-/// et les catégories utilisées dans toute l'app.
-///
-/// Avantages d'OSLog vs print() :
-///   - Visible dans Console.app avec filtres
-///   - Niveaux respectés (debug n'apparaît qu'en debug build)
-///   - Performance native, pas de string interpolation si désactivé
 public enum Log {
     private static let subsystem = "com.whodroppedit.ios"
 

@@ -1,6 +1,5 @@
 import Foundation
 
-/// DTO ↔ Entity — isole le format wire des entités domaine.
 enum RoomMapper {
     static func map(_ dto: RoomSnapshotDTO, status: RoomStatus = .lobby) -> Room {
         Room(
@@ -39,8 +38,6 @@ enum RoomMapper {
         )
     }
 
-    /// Traduit les codes d'erreur du serveur en message affichable.
-    /// Le code brut est conservé en dernier recours (nouveau code non mappé).
     static func errorMessage(for reason: String) -> String {
         switch reason {
         case "TRACK_ALREADY_TAKEN":
@@ -56,16 +53,11 @@ enum RoomMapper {
         }
     }
 
-    /// Aplatit les identités prises en une liste de clés comparables.
-    /// On retient les deux formes (id provider ET ISRC) car selon le provider
-    /// le résultat de recherche n'expose que l'une des deux.
     static func takenKeys(_ dtos: [TakenTrackDTO]?) -> [String]? {
         guard let dtos else { return nil }
         return dtos.flatMap { [$0.trackId, $0.providerTrackId, $0.isrc].compactMap { $0 } }
     }
 
-    /// Map d'un NormalizedTrackDTO (venant de `room:myTracks`) vers un Track domain.
-    /// Retourne nil si le previewURL est invalide.
     static func map(_ dto: NormalizedTrackDTO) -> Track? {
         guard let preview = URL(string: dto.previewUrl), !dto.previewUrl.isEmpty else { return nil }
         let provider = MusicProvider(rawValue: dto.provider) ?? .deezer

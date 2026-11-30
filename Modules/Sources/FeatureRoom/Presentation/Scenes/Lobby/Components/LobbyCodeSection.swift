@@ -2,8 +2,6 @@ import SwiftUI
 import UIKit
 import DesignSystem
 
-/// Affiche le code de la room en monospace 64pt, avec halo Primary sur les 3
-/// premiers chiffres, et un chip "copier" sous le code.
 struct LobbyCodeSection: View {
     let state: LobbyState
     let roomCode: String

@@ -4,9 +4,6 @@ import FeatureGame
 import FeatureRoom
 
 // MARK: - Recap Previews
-//
-// Pré-remplit la session en état `.ended` avec un classement final issu
-// de RoomMocks. Édite RoomMocks.sampleFinalScores pour changer la donne.
 
 #Preview("Recap — Default (you 3rd)") {
     Container.shared.roomRepository.register {

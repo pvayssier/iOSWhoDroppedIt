@@ -47,7 +47,7 @@ struct SearchViewModelTests {
         await waitUntil { !vm.results.isEmpty }
         #expect(vm.results.count == 1)
 
-        vm.query = "d"   // < 2 → reset synchrone
+        vm.query = "d"
         #expect(vm.results.isEmpty)
         #expect(vm.isLoading == false)
     }
@@ -126,14 +126,14 @@ struct SearchViewModelTests {
         #expect(room.addedTracks.first?.payload.isrc == "ISRC1")
     }
 
-    // MARK: - Tracks déjà prises
+    // MARK: - Taken tracks
 
     @Test("Une track prise par un autre joueur est signalée et non sélectionnable")
     func takenTrackIsNotSelectable() async {
         let music = MockMusicSearchRepository()
         music.stubbedResults = [track("1"), track("2")]
         let room = MockRoomRepository()
-        room.session.setTakenTrackKeys(["1"])   // id provider de track("1")
+        room.session.setTakenTrackKeys(["1"])
         let vm = makeVM(music: music, room: room)
 
         vm.query = "daft"
@@ -143,10 +143,10 @@ struct SearchViewModelTests {
         #expect(vm.isTaken(vm.results[1]) == false)
 
         vm.toggleSelection("1")
-        #expect(vm.selectedTrackId == nil)      // refusée
+        #expect(vm.selectedTrackId == nil)
 
         vm.toggleSelection("2")
-        #expect(vm.selectedTrackId == "2")      // libre → OK
+        #expect(vm.selectedTrackId == "2")
     }
 
     @Test("Le match se fait aussi par ISRC (même œuvre, autre provider)")
@@ -154,7 +154,7 @@ struct SearchViewModelTests {
         let music = MockMusicSearchRepository()
         music.stubbedResults = [track("1")]
         let room = MockRoomRepository()
-        room.session.setTakenTrackKeys(["isrc1"])   // casse différente volontaire
+        room.session.setTakenTrackKeys(["isrc1"])
         let vm = makeVM(music: music, room: room)
 
         vm.query = "daft"
@@ -174,7 +174,6 @@ struct SearchViewModelTests {
         await waitUntil { !vm.results.isEmpty }
         vm.toggleSelection("1")
 
-        // Un autre joueur prend le titre juste avant la validation.
         room.session.setTakenTrackKeys(["1"])
         let ok = await vm.confirmSelection()
 

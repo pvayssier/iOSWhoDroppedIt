@@ -25,7 +25,7 @@ struct RecapViewModelTests {
         let mock = TestContainer.registerRoom(MockRoomRepository())
         let vm = RecapViewModel(roomCode: "OLD123", isHost: true)
 
-        #expect(vm.hasReplayReady == false)   // pas de nouvelle room
+        #expect(vm.hasReplayReady == false)
 
         mock.session.setGameState(.lobby)
         mock.session.setRoom(Room(code: "NEW999", hostSocketId: "h", players: [], status: .lobby))

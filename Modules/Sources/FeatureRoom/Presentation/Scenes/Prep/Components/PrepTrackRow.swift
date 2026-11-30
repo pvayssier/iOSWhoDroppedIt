@@ -1,7 +1,6 @@
 import SwiftUI
 import DesignSystem
 
-/// Slot rempli dans "Mes musiques" — AlbumArt + title/artist + bouton X pour retirer.
 struct PrepTrackRow: View {
     let track: Track
     let onRemove: () -> Void

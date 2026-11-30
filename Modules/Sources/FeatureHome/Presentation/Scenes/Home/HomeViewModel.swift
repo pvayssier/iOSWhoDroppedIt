@@ -1,9 +1,5 @@
 import Foundation
 
-/// ViewModel du Home — gère pseudo et code à rejoindre.
-///
-/// V1 : pas d'auth, donc on persiste le pseudo en UserDefaults.
-/// Quand on aura FeatureAuth, le pseudo viendra du UserSession.
 @MainActor
 @Observable
 public final class HomeViewModel {

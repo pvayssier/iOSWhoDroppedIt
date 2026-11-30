@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// Surface publique de la feature Home.
 public struct HomeFeatureView: View {
     @State private var coordinator: HomeCoordinator
     @State private var viewModel = HomeViewModel()

@@ -3,9 +3,6 @@ import Foundation
 import Core
 @testable import Networking
 
-/// Vérifie la construction de requête (URL, query, méthode, headers) et le
-/// mapping des status codes vers `AppError` — les deux responsabilités "métier"
-/// de `URLSessionHTTPClient`, aujourd'hui privées, exercées via `send`.
 @Suite("URLSessionHTTPClient", .serialized)
 struct URLSessionHTTPClientTests {
 
@@ -19,7 +16,7 @@ struct URLSessionHTTPClientTests {
 
     init() { URLProtocolStub.reset() }
 
-    // MARK: - Construction de requête
+    // MARK: - Request building
 
     @Test("Compose l'URL avec le path et les query items")
     func buildsURLWithPathAndQuery() async throws {
@@ -51,7 +48,7 @@ struct URLSessionHTTPClientTests {
         #expect(request.value(forHTTPHeaderField: "Content-Type") == "application/json")
     }
 
-    // MARK: - Décodage
+    // MARK: - Decoding
 
     @Test("Décode une réponse typée")
     func decodesTypedResponse() async throws {
@@ -72,7 +69,7 @@ struct URLSessionHTTPClientTests {
         }
     }
 
-    // MARK: - Mapping des status codes
+    // MARK: - Status code mapping
 
     @Test("Status → AppError", arguments: [
         (401, AppError.unauthorized),
@@ -108,9 +105,6 @@ struct URLSessionHTTPClientTests {
         }
     }
 
-    /// Régression : une requête annulée (debounce de recherche, vue quittée)
-    /// était mappée sur `.network`, ce qui affichait "Connexion impossible"
-    /// à l'utilisateur alors que rien n'était cassé.
     @Test("Une annulation lève CancellationError, pas AppError.network")
     func cancellationIsNotANetworkFailure() async {
         URLProtocolStub.stub = .init(error: URLError(.cancelled))

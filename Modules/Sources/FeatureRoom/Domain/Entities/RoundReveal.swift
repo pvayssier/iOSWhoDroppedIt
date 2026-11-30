@@ -1,15 +1,10 @@
 import Foundation
 
-/// Snapshot du résultat d'un round, broadcast par le serveur.
-/// Le client le stocke dans RoomSession.currentReveal pour driver l'écran Reveal.
 public struct RoundReveal: Equatable, Sendable {
     public let trackId: String
     public let ownerSocketId: String
-    /// voterSocketId → votedForSocketId
     public let votes: [String: String]
-    /// socketId → delta de score sur ce round
     public let deltas: [String: Int]
-    /// scoreboard trié desc — source de vérité pour le classement
     public let scores: [PlayerScore]
 
     public init(
