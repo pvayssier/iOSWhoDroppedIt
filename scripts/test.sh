@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Lance les tests unitaires du package sur un simulateur iOS — identique à la CI.
-# Usage : ./scripts/test.sh
+# Runs the package unit tests on an iOS simulator, like the CI.
+# Usage: ./scripts/test.sh
 set -euo pipefail
 
 cd "$(dirname "$0")/../Modules"
 
-# Sélectionne un iPhone dispo sur le runtime iOS le plus récent (comme la CI).
+# Picks an available iPhone on the newest iOS runtime.
 UDID=$(xcrun simctl list devices available --json | python3 -c '
 import json, sys, re
 data = json.load(sys.stdin)["devices"]
@@ -24,11 +24,11 @@ print(best)
 ')
 
 if [ -z "$UDID" ]; then
-  echo "Aucun simulateur iOS disponible." >&2
+  echo "No iOS simulator available." >&2
   exit 1
 fi
 
-echo "Simulateur : $UDID"
+echo "Simulator: $UDID"
 xcodebuild test \
   -scheme AllTests \
   -destination "id=$UDID" \
