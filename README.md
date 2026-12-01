@@ -1,7 +1,7 @@
 # WhoDroppedIt 🎧
 
 [![CI](https://github.com/pvayssier/iOSWhoDroppedIt/actions/workflows/ci.yml/badge.svg)](https://github.com/pvayssier/iOSWhoDroppedIt/actions/workflows/ci.yml)
-![Swift](https://img.shields.io/badge/Swift-5.10-orange)
+![Swift](https://img.shields.io/badge/Swift-6.2-orange)
 ![iOS](https://img.shields.io/badge/iOS-17%2B-blue)
 ![SwiftUI](https://img.shields.io/badge/UI-SwiftUI-informational)
 
@@ -143,7 +143,7 @@ scripts/                   Test, lint and simulator helper scripts
 
 ### Requirements
 
-- Xcode 26 or later
+- Xcode 26 or later (Swift 6.2 toolchain, Swift 5 language mode)
 - An iOS 17+ simulator
 - Optional: Node.js and Docker to run the backend locally
 
