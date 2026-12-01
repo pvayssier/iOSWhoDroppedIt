@@ -16,7 +16,7 @@ struct HomeViewModelTests {
 
     // MARK: - sanitizedNickname
 
-    @Test("sanitizedNickname retire les espaces de bord")
+    @Test("sanitizedNickname trims surrounding whitespace")
     func sanitizesNickname() {
         withCleanNickname {
             let vm = HomeViewModel()
@@ -27,7 +27,7 @@ struct HomeViewModelTests {
 
     // MARK: - canCreate
 
-    @Test("canCreate exige au moins 2 caractères significatifs")
+    @Test("canCreate requires at least 2 meaningful characters")
     func canCreateThreshold() {
         withCleanNickname {
             let vm = HomeViewModel()
@@ -48,7 +48,7 @@ struct HomeViewModelTests {
 
     // MARK: - canJoin
 
-    @Test("canJoin exige un pseudo valide ET un code de 6 caractères")
+    @Test("canJoin requires a valid nickname and a 6-character code")
     func canJoinRequiresValidNicknameAndCode() {
         withCleanNickname {
             let vm = HomeViewModel()
@@ -65,7 +65,7 @@ struct HomeViewModelTests {
         }
     }
 
-    @Test("Un pseudo invalide bloque canJoin même avec un bon code")
+    @Test("An invalid nickname blocks canJoin even with a valid code")
     func canJoinBlockedByInvalidNickname() {
         withCleanNickname {
             let vm = HomeViewModel()

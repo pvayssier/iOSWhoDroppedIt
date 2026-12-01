@@ -23,7 +23,7 @@ struct SearchViewModelTests {
 
     // MARK: - Debounced search
 
-    @Test("Une requête ≥ 2 caractères déclenche la recherche (debounce)")
+    @Test("A query of 2+ characters triggers a debounced search")
     func searchPopulatesResults() async {
         let music = MockMusicSearchRepository()
         music.stubbedResults = [track("1"), track("2")]
@@ -37,7 +37,7 @@ struct SearchViewModelTests {
         #expect(vm.isLoading == false)
     }
 
-    @Test("Une requête trop courte vide les résultats sans appel réseau")
+    @Test("A too-short query clears results without a network call")
     func shortQueryClears() async {
         let music = MockMusicSearchRepository()
         music.stubbedResults = [track("1")]
@@ -54,7 +54,7 @@ struct SearchViewModelTests {
 
     // MARK: - Selection
 
-    @Test("toggleSelection sélectionne puis désélectionne")
+    @Test("toggleSelection selects then deselects")
     func toggleSelection() {
         let vm = makeVM(music: MockMusicSearchRepository(), room: MockRoomRepository())
 
@@ -65,7 +65,7 @@ struct SearchViewModelTests {
         #expect(vm.selectedTrackId == nil)
     }
 
-    @Test("selectedTrack résout la track sélectionnée dans les résultats")
+    @Test("selectedTrack resolves the selected track from the results")
     func selectedTrackResolves() async {
         let music = MockMusicSearchRepository()
         music.stubbedResults = [track("1"), track("2")]
@@ -80,7 +80,7 @@ struct SearchViewModelTests {
 
     // MARK: - Submit
 
-    @Test("confirmSelection ajoute la track sélectionnée et renvoie true")
+    @Test("confirmSelection adds the selected track and returns true")
     func confirmSelectionSuccess() async {
         let music = MockMusicSearchRepository()
         music.stubbedResults = [track("1")]
@@ -100,7 +100,7 @@ struct SearchViewModelTests {
         #expect(room.addedTracks.first?.payload.isrc == "ISRC1")
     }
 
-    @Test("confirmSelection sans sélection renvoie false")
+    @Test("confirmSelection without a selection returns false")
     func confirmSelectionNoSelection() async {
         let room = MockRoomRepository()
         let vm = makeVM(music: MockMusicSearchRepository(), room: room)
@@ -110,7 +110,7 @@ struct SearchViewModelTests {
         #expect(room.addedTracks.isEmpty)
     }
 
-    @Test("confirmSelection envoie l'id provider ET l'ISRC comme identité")
+    @Test("confirmSelection sends both the provider id and the ISRC")
     func confirmSelectionSendsIdentity() async {
         let music = MockMusicSearchRepository()
         music.stubbedResults = [track("1")]
@@ -128,7 +128,7 @@ struct SearchViewModelTests {
 
     // MARK: - Taken tracks
 
-    @Test("Une track prise par un autre joueur est signalée et non sélectionnable")
+    @Test("A track taken by another player is flagged and not selectable")
     func takenTrackIsNotSelectable() async {
         let music = MockMusicSearchRepository()
         music.stubbedResults = [track("1"), track("2")]
@@ -149,7 +149,7 @@ struct SearchViewModelTests {
         #expect(vm.selectedTrackId == "2")
     }
 
-    @Test("Le match se fait aussi par ISRC (même œuvre, autre provider)")
+    @Test("Taken tracks also match by ISRC across providers")
     func takenMatchesByIsrc() async {
         let music = MockMusicSearchRepository()
         music.stubbedResults = [track("1")]
@@ -163,7 +163,7 @@ struct SearchViewModelTests {
         #expect(vm.isTaken(vm.results[0]) == true)
     }
 
-    @Test("confirmSelection refuse une track prise entre-temps")
+    @Test("confirmSelection rejects a track taken in the meantime")
     func confirmSelectionRejectsRaced() async {
         let music = MockMusicSearchRepository()
         music.stubbedResults = [track("1")]

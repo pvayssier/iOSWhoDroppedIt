@@ -14,7 +14,7 @@ final class MockRoomRepository: RoomRepository {
     private(set) var replayCodes: [String] = []
 
     var errorToThrow: Error?
-    private func throwIfNeeded() throws { if let e = errorToThrow { throw e } }
+    private func throwIfNeeded() throws { if let error = errorToThrow { throw error } }
 
     func connect() async { connectCount += 1 }
     func disconnect() {}

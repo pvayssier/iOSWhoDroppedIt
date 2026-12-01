@@ -7,7 +7,7 @@ import FeatureRoom
 @Suite("RecapViewModel", .serialized)
 struct RecapViewModelTests {
 
-    @Test("winner = premier du classement final")
+    @Test("winner is the first of the final standings")
     func winnerIsTop() {
         let mock = TestContainer.registerRoom(MockRoomRepository())
         mock.session.setFinalScores([
@@ -20,7 +20,7 @@ struct RecapViewModelTests {
         #expect(vm.finalScores.count == 2)
     }
 
-    @Test("hasReplayReady quand la session pointe une nouvelle room en lobby")
+    @Test("hasReplayReady when the session points to a new room in the lobby")
     func hasReplayReady() {
         let mock = TestContainer.registerRoom(MockRoomRepository())
         let vm = RecapViewModel(roomCode: "OLD123", isHost: true)
@@ -34,7 +34,7 @@ struct RecapViewModelTests {
         #expect(vm.newReplayCode == "NEW999")
     }
 
-    @Test("Même code que l'ancienne room → pas de replay")
+    @Test("Same code as the previous room means no replay")
     func sameCodeNoReplay() {
         let mock = TestContainer.registerRoom(MockRoomRepository())
         mock.session.setGameState(.lobby)
@@ -45,7 +45,7 @@ struct RecapViewModelTests {
         #expect(vm.newReplayCode == nil)
     }
 
-    @Test("tapReplay émet requestReplay avec l'ancien code")
+    @Test("tapReplay emits requestReplay with the previous code")
     func tapReplayEmits() async {
         let mock = TestContainer.registerRoom(MockRoomRepository())
         let vm = RecapViewModel(roomCode: "OLD123", isHost: true)
@@ -54,7 +54,7 @@ struct RecapViewModelTests {
         #expect(mock.replayCodes == ["OLD123"])
     }
 
-    @Test("tapHome émet leaveRoom")
+    @Test("tapHome emits leaveRoom")
     func tapHomeLeaves() async {
         let mock = TestContainer.registerRoom(MockRoomRepository())
         let vm = RecapViewModel(roomCode: "OLD123", isHost: true)

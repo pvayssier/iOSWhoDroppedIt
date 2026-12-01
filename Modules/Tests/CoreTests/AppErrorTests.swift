@@ -3,7 +3,7 @@ import Testing
 
 @Suite("AppError")
 struct AppErrorTests {
-    @Test("userMessage non vide pour tous les cas")
+    @Test("userMessage is never empty")
     func userMessageIsNonEmpty() {
         let cases: [AppError] = [
             .network,
@@ -18,7 +18,7 @@ struct AppErrorTests {
         }
     }
 
-    @Test("server cases différents selon statusCode")
+    @Test("server errors differ by status code")
     func serverEquatability() {
         #expect(AppError.server(statusCode: 500) != AppError.server(statusCode: 502))
         #expect(AppError.server(statusCode: 500) == AppError.server(statusCode: 500))

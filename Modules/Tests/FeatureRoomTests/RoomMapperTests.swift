@@ -7,7 +7,7 @@ struct RoomMapperTests {
 
     // MARK: - Room / Player
 
-    @Test("RoomSnapshot → Room applique les valeurs par défaut")
+    @Test("RoomSnapshot → Room applies default values")
     func mapsSnapshotWithDefaults() {
         let dto = RoomSnapshotDTO(
             code: "ABC123",
@@ -19,7 +19,7 @@ struct RoomMapperTests {
         let room = RoomMapper.map(dto)
 
         #expect(room.code == "ABC123")
-        #expect(room.hostSocketId == "")
+        #expect(room.hostSocketId.isEmpty)
         #expect(room.maxTracksPerPlayer == 3)
         #expect(room.status == .lobby)
         #expect(room.players.count == 1)
@@ -27,7 +27,7 @@ struct RoomMapperTests {
         #expect(room.players[0].isReady == false)
     }
 
-    @Test("RoomSnapshot → Room conserve le status fourni")
+    @Test("RoomSnapshot → Room keeps the given status")
     func mapsSnapshotWithExplicitStatus() {
         let dto = RoomSnapshotDTO(
             code: "X",
@@ -42,7 +42,7 @@ struct RoomMapperTests {
         #expect(room.hostSocketId == "h")
     }
 
-    @Test("PlayerJoined → Player (score/ready par défaut)")
+    @Test("PlayerJoined → Player with default score and ready state")
     func mapsPlayerJoined() {
         let player = RoomMapper.map(PlayerJoinedDTO(socketId: "s2", nickname: "Alice"))
         #expect(player.socketId == "s2")
@@ -53,7 +53,7 @@ struct RoomMapperTests {
 
     // MARK: - Track (nullable)
 
-    @Test("NormalizedTrack valide → Track avec provider mappé")
+    @Test("A valid NormalizedTrack maps to a Track with its provider")
     func mapsValidTrack() throws {
         let dto = NormalizedTrackDTO(
             id: "t1", title: "One More Time", artist: "Daft Punk",
@@ -66,7 +66,7 @@ struct RoomMapperTests {
         #expect(track.previewURL.absoluteString == "https://cdn/x.m4a")
     }
 
-    @Test("previewUrl vide → nil")
+    @Test("An empty previewUrl maps to nil")
     func rejectsEmptyPreview() {
         let dto = NormalizedTrackDTO(
             id: "t1", title: "x", artist: "y",

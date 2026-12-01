@@ -18,7 +18,7 @@ struct URLSessionHTTPClientTests {
 
     // MARK: - Request building
 
-    @Test("Compose l'URL avec le path et les query items")
+    @Test("Builds the URL from the path and query items")
     func buildsURLWithPathAndQuery() async throws {
         URLProtocolStub.stub = .init(data: Data(#"{"id":"r1"}"#.utf8), statusCode: 200)
         let client = makeClient()
@@ -34,7 +34,7 @@ struct URLSessionHTTPClientTests {
         #expect(request.httpMethod == "GET")
     }
 
-    @Test("Un body implique un Content-Type JSON par défaut + la bonne méthode")
+    @Test("A body sets a JSON Content-Type and the right method")
     func setsJSONContentTypeForBody() async throws {
         URLProtocolStub.stub = .init(data: Data(), statusCode: 204)
         let client = makeClient()
@@ -50,7 +50,7 @@ struct URLSessionHTTPClientTests {
 
     // MARK: - Decoding
 
-    @Test("Décode une réponse typée")
+    @Test("Decodes a typed response")
     func decodesTypedResponse() async throws {
         URLProtocolStub.stub = .init(data: Data(#"{"id":"abc"}"#.utf8), statusCode: 200)
         let client = makeClient()
@@ -59,7 +59,7 @@ struct URLSessionHTTPClientTests {
         #expect(payload == Payload(id: "abc"))
     }
 
-    @Test("Un JSON non conforme lève AppError.decoding")
+    @Test("Malformed JSON throws AppError.decoding")
     func decodingFailureMapsToDecoding() async {
         URLProtocolStub.stub = .init(data: Data("{}".utf8), statusCode: 200)
         let client = makeClient()
@@ -88,14 +88,14 @@ struct URLSessionHTTPClientTests {
         }
     }
 
-    @Test("2xx ne lève pas")
+    @Test("2xx does not throw")
     func successDoesNotThrow() async throws {
         URLProtocolStub.stub = .init(data: Data(), statusCode: 299)
         let client = makeClient()
         try await client.send(HTTPEndpoint(path: "rooms"))
     }
 
-    @Test("Une panne transport lève AppError.network")
+    @Test("A transport failure throws AppError.network")
     func transportFailureMapsToNetwork() async {
         URLProtocolStub.stub = .init(error: URLError(.notConnectedToInternet))
         let client = makeClient()
@@ -105,7 +105,7 @@ struct URLSessionHTTPClientTests {
         }
     }
 
-    @Test("Une annulation lève CancellationError, pas AppError.network")
+    @Test("A cancellation throws CancellationError, not AppError.network")
     func cancellationIsNotANetworkFailure() async {
         URLProtocolStub.stub = .init(error: URLError(.cancelled))
         let client = makeClient()

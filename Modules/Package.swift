@@ -118,7 +118,7 @@ let package = Package(
         .testTarget(
             name: "FeatureRoomTests",
             dependencies: [
-                "FeatureRoom", "Core",
+                "FeatureRoom", "Core", "Networking",
                 .product(name: "Factory", package: "Factory"),
             ],
             path: "Tests/FeatureRoomTests"

@@ -6,7 +6,7 @@ import Foundation
 @Suite("Room use cases")
 struct RoomUseCaseTests {
 
-    @Test("CreateRoom : connect puis createRoom avec le pseudo")
+    @Test("CreateRoom connects then creates the room with the nickname")
     func createRoomFlow() async throws {
         let mock = MockRoomRepository()
         let useCase = CreateRoomUseCaseImpl(repository: mock)
@@ -17,7 +17,7 @@ struct RoomUseCaseTests {
         #expect(mock.createdNicknames == ["Bob"])
     }
 
-    @Test("JoinRoom : connect puis joinRoom avec code + pseudo")
+    @Test("JoinRoom connects then joins with the code and nickname")
     func joinRoomFlow() async throws {
         let mock = MockRoomRepository()
         let useCase = JoinRoomUseCaseImpl(repository: mock)
@@ -30,7 +30,7 @@ struct RoomUseCaseTests {
         #expect(mock.joined.first?.nickname == "Alice")
     }
 
-    @Test("CreateRoom propage l'erreur du repository")
+    @Test("CreateRoom propagates repository errors")
     func createRoomPropagatesError() async {
         let mock = MockRoomRepository()
         mock.errorToThrow = AppErrorStub.boom

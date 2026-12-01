@@ -10,7 +10,7 @@ struct RoomSessionTests {
         Room(code: "ABC123", hostSocketId: host, players: players, status: .preparing)
     }
 
-    @Test("setPlayerReady ne modifie que le joueur ciblé")
+    @Test("setPlayerReady only changes the targeted player")
     func setPlayerReadyTargetsOne() {
         let session = RoomSession()
         session.setRoom(room(players: [
@@ -25,14 +25,14 @@ struct RoomSessionTests {
         #expect(players.first { $0.socketId == "s2" }?.isReady == true)
     }
 
-    @Test("setPlayerReady sans room est un no-op")
+    @Test("setPlayerReady without a room is a no-op")
     func setPlayerReadyNoRoom() {
         let session = RoomSession()
         session.setPlayerReady(socketId: "s1", isReady: true)
         #expect(session.room == nil)
     }
 
-    @Test("decrementTrackCount ne descend pas sous zéro")
+    @Test("decrementTrackCount never goes below zero")
     func trackCountFloor() {
         let session = RoomSession()
         session.setTrackCount(1)
@@ -41,7 +41,7 @@ struct RoomSessionTests {
         #expect(session.trackCount == 0)
     }
 
-    @Test("incrementTrackCount augmente le compteur")
+    @Test("incrementTrackCount increments the counter")
     func trackCountIncrement() {
         let session = RoomSession()
         session.incrementTrackCount()
@@ -49,7 +49,7 @@ struct RoomSessionTests {
         #expect(session.trackCount == 2)
     }
 
-    @Test("setVoteProgress renseigne count et expected")
+    @Test("setVoteProgress sets count and expected")
     func voteProgress() {
         let session = RoomSession()
         session.setVoteProgress(count: 2, expected: 4)
@@ -57,7 +57,7 @@ struct RoomSessionTests {
         #expect(session.expectedVoteCount == 4)
     }
 
-    @Test("reset ramène tout à l'état initial")
+    @Test("reset restores the initial state")
     func resetClearsState() {
         let session = RoomSession()
         session.setRoom(room(players: [Player(socketId: "s1", nickname: "Bob")]))

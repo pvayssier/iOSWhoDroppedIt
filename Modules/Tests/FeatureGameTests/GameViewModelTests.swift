@@ -19,7 +19,7 @@ struct GameViewModelTests {
 
     // MARK: - votableTargets
 
-    @Test("votableTargets exclut le joueur local")
+    @Test("votableTargets excludes the local player")
     func votableExcludesSelf() {
         let mock = TestContainer.registerRoom(MockRoomRepository())
         seedRoom(mock, me: "Me")
@@ -31,7 +31,7 @@ struct GameViewModelTests {
         #expect(Set(names) == ["Bob", "Alice"])
     }
 
-    @Test("Sans pseudo local, votableTargets renvoie tous les joueurs")
+    @Test("Without a local nickname, votableTargets returns every player")
     func votableFallback() {
         let mock = TestContainer.registerRoom(MockRoomRepository())
         mock.session.setRoom(Room(code: "ABC123", hostSocketId: "h", players: [
@@ -44,7 +44,7 @@ struct GameViewModelTests {
 
     // MARK: - session reads
 
-    @Test("Les compteurs de vote reflètent la session")
+    @Test("Vote counters mirror the session")
     func voteProgressReads() {
         let mock = TestContainer.registerRoom(MockRoomRepository())
         mock.session.setVoteProgress(count: 2, expected: 3)
@@ -58,7 +58,7 @@ struct GameViewModelTests {
 
     // MARK: - vote()
 
-    @Test("vote émet le vote vers le repository")
+    @Test("vote sends the vote to the repository")
     func voteEmits() async {
         let mock = TestContainer.registerRoom(MockRoomRepository())
         seedRoom(mock, me: "Me")
@@ -71,7 +71,7 @@ struct GameViewModelTests {
         #expect(mock.voteCalls.first?.code == "ABC123")
     }
 
-    @Test("Le dropper ne peut pas voter")
+    @Test("The dropper cannot vote")
     func dropperCannotVote() async {
         let mock = TestContainer.registerRoom(MockRoomRepository())
         seedRoom(mock, me: "Me")
@@ -84,7 +84,7 @@ struct GameViewModelTests {
         #expect(mock.voteCalls.isEmpty)
     }
 
-    @Test("Re-voter la même cible est ignoré")
+    @Test("Voting twice for the same player is ignored")
     func sameVoteIgnored() async {
         let mock = TestContainer.registerRoom(MockRoomRepository())
         seedRoom(mock, me: "Me")
@@ -95,5 +95,29 @@ struct GameViewModelTests {
 
         await Task.yield()
         #expect(mock.voteCalls.isEmpty)
+    }
+
+    // MARK: - leaveRoom
+
+    @Test("leaveRoom asks the server to leave the room")
+    func leaveRoomLeaves() async {
+        let mock = TestContainer.registerRoom(MockRoomRepository())
+        seedRoom(mock, me: "Me")
+        let vm = GameViewModel(roomCode: "ABC123", isHost: false)
+
+        await vm.leaveRoom()
+
+        #expect(mock.leaveCount == 1)
+    }
+
+    @Test("leaveRoom swallows server errors so the player can always quit")
+    func leaveRoomIgnoresErrors() async {
+        let mock = TestContainer.registerRoom(MockRoomRepository())
+        mock.errorToThrow = URLError(.notConnectedToInternet)
+        let vm = GameViewModel(roomCode: "ABC123", isHost: false)
+
+        await vm.leaveRoom()
+
+        #expect(mock.leaveCount == 0)
     }
 }

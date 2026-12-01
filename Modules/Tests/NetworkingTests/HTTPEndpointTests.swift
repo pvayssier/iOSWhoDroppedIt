@@ -5,7 +5,7 @@ import Foundation
 @Suite("HTTPEndpoint / HTTPMethod")
 struct HTTPEndpointTests {
 
-    @Test("Valeurs par défaut minimales")
+    @Test("Minimal default values")
     func defaults() {
         let endpoint = HTTPEndpoint(path: "rooms")
         #expect(endpoint.path == "rooms")
@@ -15,7 +15,7 @@ struct HTTPEndpointTests {
         #expect(endpoint.headers.isEmpty)
     }
 
-    @Test("Les champs fournis sont conservés tels quels")
+    @Test("Given fields are kept as is")
     func customValues() {
         let body = Data("{}".utf8)
         let endpoint = HTTPEndpoint(
@@ -31,7 +31,7 @@ struct HTTPEndpointTests {
         #expect(endpoint.headers["X-Test"] == "1")
     }
 
-    @Test("rawValue des méthodes HTTP")
+    @Test("HTTP method raw values")
     func methodRawValues() {
         #expect(HTTPMethod.get.rawValue == "GET")
         #expect(HTTPMethod.post.rawValue == "POST")

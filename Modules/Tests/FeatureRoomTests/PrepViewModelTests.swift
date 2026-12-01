@@ -16,7 +16,7 @@ struct PrepViewModelTests {
 
     // MARK: - slots
 
-    @Test("slots = tracks remplis + slots vides pour compléter maxTracks")
+    @Test("slots are the picked tracks plus empty slots up to maxTracks")
     func slotsPadding() {
         let mock = TestContainer.registerRoom(MockRoomRepository())
         mock.session.setMaxTracksPerPlayer(3)
@@ -31,7 +31,7 @@ struct PrepViewModelTests {
         #expect(slots[2] == .empty(index: 2))
     }
 
-    @Test("canReady seulement quand le quota de tracks est atteint")
+    @Test("canReady is true only once the track quota is reached")
     func canReadyThreshold() {
         let mock = TestContainer.registerRoom(MockRoomRepository())
         mock.session.setMaxTracksPerPlayer(2)
@@ -47,7 +47,7 @@ struct PrepViewModelTests {
 
     // MARK: - ready counters
 
-    @Test("readyPlayersCount compte les joueurs prêts")
+    @Test("readyPlayersCount counts ready players")
     func readyPlayersCount() {
         let mock = TestContainer.registerRoom(MockRoomRepository())
         mock.session.setRoom(Room(code: "ABC123", hostSocketId: "h", players: [
@@ -61,7 +61,7 @@ struct PrepViewModelTests {
         #expect(vm.totalPlayers == 3)
     }
 
-    @Test("allNonHostReady : tous les non-hosts prêts")
+    @Test("allNonHostReady is true when every guest is ready")
     func allNonHostReady() {
         let mock = TestContainer.registerRoom(MockRoomRepository())
         let host = "h"
@@ -78,7 +78,7 @@ struct PrepViewModelTests {
         #expect(vm.allNonHostReady == true)
     }
 
-    @Test("allNonHostReady est false s'il n'y a que le host")
+    @Test("allNonHostReady is false when the host is alone")
     func allNonHostReadyHostOnly() {
         let mock = TestContainer.registerRoom(MockRoomRepository())
         mock.session.setRoom(Room(code: "ABC123", hostSocketId: "h", players: [
@@ -90,7 +90,7 @@ struct PrepViewModelTests {
 
     // MARK: - local ready
 
-    @Test("isLocalReady résolu via le pseudo local")
+    @Test("isLocalReady is resolved from the local nickname")
     func isLocalReady() {
         let mock = TestContainer.registerRoom(MockRoomRepository())
         mock.session.setLocalNickname("Bob")
@@ -104,7 +104,7 @@ struct PrepViewModelTests {
 
     // MARK: - actions
 
-    @Test("toggleReady (non-host, quota atteint) émet setReady inversé")
+    @Test("toggleReady emits the inverted ready state for a guest with a full quota")
     func toggleReadyEmits() async {
         let mock = TestContainer.registerRoom(MockRoomRepository())
         mock.session.setMaxTracksPerPlayer(1)
@@ -121,7 +121,7 @@ struct PrepViewModelTests {
         #expect(mock.setReadyCalls.first?.isReady == true)
     }
 
-    @Test("startGameTapped bloqué tant que les non-hosts ne sont pas prêts")
+    @Test("startGameTapped is blocked until every guest is ready")
     func startGameGuard() async {
         let mock = TestContainer.registerRoom(MockRoomRepository())
         mock.session.setRoom(Room(code: "ABC123", hostSocketId: "h", players: [

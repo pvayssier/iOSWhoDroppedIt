@@ -15,20 +15,20 @@ struct PlayingTrackInfoTests {
         )
     }
 
-    @Test("Deux tracks identiques sont égales et partagent leur hash")
+    @Test("Identical tracks are equal and share their hash")
     func equalityAndHash() {
-        let a = make(id: "t1")
-        let b = make(id: "t1")
-        #expect(a == b)
-        #expect(a.hashValue == b.hashValue)
+        let first = make(id: "t1")
+        let second = make(id: "t1")
+        #expect(first == second)
+        #expect(first.hashValue == second.hashValue)
     }
 
-    @Test("Le trackId discrimine l'identité")
+    @Test("trackId drives identity")
     func inequalityOnId() {
         #expect(make(id: "t1") != make(id: "t2"))
     }
 
-    @Test("Un cover nil reste distinct d'un cover renseigné")
+    @Test("A nil cover differs from a set cover")
     func coverOptionality() {
         let withCover = make(id: "t1")
         let withoutCover = PlayingTrackInfo(

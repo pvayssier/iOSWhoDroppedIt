@@ -12,7 +12,7 @@ struct LobbyViewModelTests {
 
     // MARK: - isHost
 
-    @Test("En mode create, le joueur local est host")
+    @Test("In create mode, the local player is the host")
     func isHostOnCreate() {
         let mock = TestContainer.registerRoom(MockRoomRepository())
         mock.session.setRoom(makeRoom(players: [Player(socketId: "s1", nickname: "Bob")]))
@@ -22,7 +22,7 @@ struct LobbyViewModelTests {
         #expect(vm.isHost == true)
     }
 
-    @Test("En mode join, host = premier joueur de la room")
+    @Test("In join mode, the host is the first player of the room")
     func isHostOnJoin() {
         let mock = TestContainer.registerRoom(MockRoomRepository())
         mock.session.setRoom(makeRoom(players: [
@@ -38,7 +38,7 @@ struct LobbyViewModelTests {
         #expect(vm.isHost == true)
     }
 
-    @Test("Sans room, isHost est false")
+    @Test("Without a room, isHost is false")
     func isHostNoRoom() {
         let mock = TestContainer.registerRoom(MockRoomRepository())
         mock.session.setLocalNickname("Bob")
@@ -64,7 +64,7 @@ struct LobbyViewModelTests {
 
     // MARK: - roomCode fallback
 
-    @Test("roomCode retombe sur le code de join tant que la room n'est pas ack")
+    @Test("roomCode falls back to the join code until the room is acknowledged")
     func roomCodeFallback() {
         let mock = TestContainer.registerRoom(MockRoomRepository())
         let vm = LobbyViewModel(action: .join(code: "JOIN99", nickname: "Bob"))
@@ -76,7 +76,7 @@ struct LobbyViewModelTests {
 
     // MARK: - onAppear guard
 
-    @Test("onAppear n'exécute l'action initiale qu'une fois")
+    @Test("onAppear runs the initial action only once")
     func onAppearRunsOnce() async {
         let mock = TestContainer.registerRoom(MockRoomRepository())
         let vm = LobbyViewModel(action: .create(nickname: "Bob"))
@@ -90,7 +90,7 @@ struct LobbyViewModelTests {
         #expect(mock.createdNicknames == ["Bob"])
     }
 
-    @Test("onAppear en mode join émet joinRoom")
+    @Test("onAppear in join mode emits joinRoom")
     func onAppearJoin() async {
         let mock = TestContainer.registerRoom(MockRoomRepository())
         let vm = LobbyViewModel(action: .join(code: "ABC123", nickname: "Alice"))
@@ -102,7 +102,7 @@ struct LobbyViewModelTests {
         #expect(mock.createdNicknames.isEmpty)
     }
 
-    @Test("onAppear en mode replay n'émet ni create ni join")
+    @Test("onAppear in replay mode emits neither create nor join")
     func onAppearReplay() async {
         let mock = TestContainer.registerRoom(MockRoomRepository())
         let vm = LobbyViewModel(action: .replay)
