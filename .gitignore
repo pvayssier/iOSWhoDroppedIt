@@ -17,6 +17,7 @@ build/
 *.dSYM
 *.xcresult
 test_output/
+SourcePackages/
 
 ## Swift Package Manager
 # Keep .swiftpm/xcode/xcshareddata: it holds the shared AllTests/CoreTests schemes.

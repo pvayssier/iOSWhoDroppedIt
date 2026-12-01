@@ -38,7 +38,7 @@ struct PrepTrackRow: View {
         if let url = track.albumCoverURL {
             AsyncImage(url: url) { phase in
                 switch phase {
-                case .success(let img): img.resizable().aspectRatio(contentMode: .fill)
+                case .success(let img): img.resizable().scaledToFill()
                 default: DSAlbumArt(size: 48, hue: 280)
                 }
             }

@@ -1,0 +1,75 @@
+included:
+  - iOSWhoDroppedIt
+  - Modules/Sources
+  - Modules/Tests
+
+excluded:
+  - Modules/.build
+  - Modules/.swiftpm
+  - DerivedData
+
+opt_in_rules:
+  - array_init
+  - closure_spacing
+  - collection_alignment
+  - contains_over_filter_count
+  - contains_over_first_not_nil
+  - empty_count
+  - empty_string
+  - explicit_init
+  - first_where
+  - flatmap_over_map_reduce
+  - implicit_return
+  - last_where
+  - modifier_order
+  - operator_usage_whitespace
+  - overridden_super_call
+  - prefer_self_type_over_type_of_self
+  - redundant_nil_coalescing
+  - sorted_first_last
+  - toggle_bool
+  - unneeded_parentheses_in_closure_argument
+  - vertical_parameter_alignment_on_call
+  - yoda_condition
+
+disabled_rules:
+  - todo
+  - trailing_comma
+
+line_length:
+  warning: 140
+  error: 200
+  ignores_urls: true
+
+type_body_length:
+  warning: 300
+  error: 400
+
+file_length:
+  warning: 400
+  error: 600
+
+function_body_length:
+  warning: 60
+  error: 100
+
+identifier_name:
+  min_length: 2
+  excluded:
+    - id
+    - s
+    - m
+    - l
+    - x
+    - y
+    - i
+    - n
+
+type_name:
+  excluded:
+    - iOSWhoDroppedItApp
+
+nesting:
+  type_level: 2
+
+reporter: xcode

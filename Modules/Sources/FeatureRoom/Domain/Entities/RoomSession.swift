@@ -80,8 +80,8 @@ public final class RoomSession {
 
     public func setPlayerReady(socketId: String, isReady: Bool) {
         guard let current = room else { return }
-        let updated = current.players.map { p -> Player in
-            p.socketId == socketId ? p.settingReady(isReady) : p
+        let updated = current.players.map { player -> Player in
+            player.socketId == socketId ? player.settingReady(isReady) : player
         }
         room = Room(
             code: current.code,

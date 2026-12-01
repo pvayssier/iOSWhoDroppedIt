@@ -59,7 +59,7 @@ struct AddTrackResultRow: View {
                 case .empty:
                     DSAlbumArt(size: 48, hue: 280)
                 case .success(let image):
-                    image.resizable().aspectRatio(contentMode: .fill)
+                    image.resizable().scaledToFill()
                 case .failure:
                     DSAlbumArt(size: 48, hue: 280)
                 @unknown default:

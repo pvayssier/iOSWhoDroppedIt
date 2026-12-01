@@ -52,8 +52,27 @@ Avoid `swift test`: it builds the whole package graph, including the preview tar
 
 ## GitHub Actions
 
-Workflow: [`.github/workflows/ci.yml`](../.github/workflows/ci.yml).
+Workflow: [`.github/workflows/ci.yml`](../.github/workflows/ci.yml), triggered on every push and pull request.
 No secret is needed: everything runs on an iOS simulator without code signing.
+
+| Job | Runner | What it does |
+| --- | --- | --- |
+| **Lint** | Ubuntu, official SwiftLint image | `swiftlint lint --strict` with the repository [`.swiftlint.yml`](../.swiftlint.yml) |
+| **Build app** | macOS | Builds the `iOSWhoDroppedIt` scheme for the simulator (app target, Firebase and every module) |
+| **Unit tests** | macOS | Runs the `AllTests` scheme on the newest available iPhone simulator |
+
+Swift packages are cached between runs, and a run is cancelled when a newer commit lands on the same branch.
+`main` is protected: pull requests need the **Unit tests** check to pass.
+
+## SwiftLint
+
+```bash
+brew install swiftlint
+./scripts/lint.sh
+```
+
+The configuration enables a set of opt-in rules (`empty_count`, `first_where`, `toggle_bool`, `modifier_order`…) and keeps the default limits slightly relaxed for SwiftUI code (140-character lines, 60-line functions).
+Trailing commas are allowed on purpose: they keep diffs of multi-line lists to one line.
 
 ## Firebase Crashlytics
 

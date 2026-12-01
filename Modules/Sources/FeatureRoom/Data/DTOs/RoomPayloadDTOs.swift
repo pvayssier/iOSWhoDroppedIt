@@ -9,9 +9,7 @@ struct JoinRoomPayloadDTO: Encodable, Sendable {
     let nickname: String
 }
 
-struct LeaveRoomPayloadDTO: Encodable, Sendable {
-    init() {}
-}
+struct LeaveRoomPayloadDTO: Encodable, Sendable {}
 
 struct AddTrackPayloadDTO: Encodable, Sendable {
     let code: String

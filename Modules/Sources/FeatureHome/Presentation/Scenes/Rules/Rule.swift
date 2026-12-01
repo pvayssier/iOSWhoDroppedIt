@@ -32,7 +32,8 @@ struct Rule: Identifiable {
             title: "Démasque tes potes",
             bullets: [
                 "Qui a bien pu mettre ce morceau ?",
-                "Pendant que le chrono tourne, tape sur l'avatar du joueur que tu soupçonnes. Tu peux changer ton vote jusqu'à la dernière seconde !"
+                "Pendant que le chrono tourne, tape sur l'avatar du joueur que tu soupçonnes. "
+                    + "Tu peux changer ton vote jusqu'à la dernière seconde !"
             ]
         ),
         Rule(

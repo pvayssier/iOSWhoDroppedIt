@@ -136,7 +136,7 @@ Modules/                    Swift package WhoDroppedItKit
 │   └── FeatureGame/        Game, reveal, recap, audio player
 └── Tests/                  One Swift Testing target per module
 docs/                       Architecture and CI guides
-scripts/test.sh             Runs the test suite like the CI
+scripts/                   Test, lint and simulator helper scripts
 ```
 
 ## Getting started
@@ -162,13 +162,17 @@ Xcode resolves the Swift packages on the first build.
 
 **Firebase (optional).** `GoogleService-Info.plist` is not committed. Without it the app runs normally and Crashlytics is simply disabled. To turn it on, download the file from your Firebase project and drop it in `iOSWhoDroppedIt/`.
 
-### Run the tests
+### Run the tests and the linter
 
 ```bash
 ./scripts/test.sh
 ```
 
-This picks the newest available iPhone simulator and runs the `AllTests` scheme, exactly like the CI. See [docs/CI.md](docs/CI.md).
+```bash
+./scripts/lint.sh
+```
+
+`test.sh` picks the newest available iPhone simulator and runs the `AllTests` scheme, exactly like the CI. `lint.sh` needs SwiftLint (`brew install swiftlint`). See [docs/CI.md](docs/CI.md).
 
 ## Roadmap
 

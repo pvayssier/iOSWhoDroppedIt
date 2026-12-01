@@ -9,7 +9,9 @@ struct GameVoteHint: View {
             Image(systemName: "info.circle").foregroundStyle(DSColors.primary)
             Group {
                 if let voted = votedPlayerName {
-                    Text("Vote pour ") + Text(voted).bold().foregroundColor(DSColors.primary) + Text(". Tu peux changer tant que le chrono tourne.")
+                    Text("Vote pour ")
+                        + Text(voted).bold().foregroundColor(DSColors.primary)
+                        + Text(". Tu peux changer tant que le chrono tourne.")
                 } else {
                     Text("Touche une carte pour donner ton vote.")
                 }

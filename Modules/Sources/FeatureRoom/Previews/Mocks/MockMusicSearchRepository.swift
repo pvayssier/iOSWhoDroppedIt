@@ -14,9 +14,9 @@ public final class MockMusicSearchRepository: MusicSearchRepository {
     public func search(query: String, provider: MusicProvider?, limit: Int) async throws -> [Track] {
         try? await Task.sleep(for: delay)
         let pool = resultsOverride ?? RoomMocks.sampleTracks
-        let q = query.lowercased()
+        let needle = query.lowercased()
         return pool.filter {
-            q.isEmpty || $0.title.lowercased().contains(q) || $0.artist.lowercased().contains(q)
+            needle.isEmpty || $0.title.lowercased().contains(needle) || $0.artist.lowercased().contains(needle)
         }
     }
 }

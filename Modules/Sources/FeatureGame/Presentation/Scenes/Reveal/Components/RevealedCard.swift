@@ -80,7 +80,7 @@ struct RevealedCard: View, Animatable {
                 case .success(let image):
                     image
                         .resizable()
-                        .aspectRatio(contentMode: .fill)
+                        .scaledToFill()
                 default:
                     placeholder
                 }

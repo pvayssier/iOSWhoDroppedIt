@@ -39,8 +39,8 @@ public final class SearchViewModel {
 
     private func scheduleSearch() {
         searchTask?.cancel()
-        let q = query.trimmingCharacters(in: .whitespaces)
-        guard q.count >= 2 else {
+        let trimmedQuery = query.trimmingCharacters(in: .whitespaces)
+        guard trimmedQuery.count >= 2 else {
             results = []
             isLoading = false
             searchErrorMessage = nil
@@ -51,7 +51,7 @@ public final class SearchViewModel {
         searchTask = Task { [weak self] in
             try? await Task.sleep(for: Self.debounce)
             guard let self, !Task.isCancelled else { return }
-            await self.performSearch(query: q)
+            await self.performSearch(query: trimmedQuery)
         }
     }
 

@@ -6,28 +6,35 @@ struct RecapPodium: View {
     let topThree: [PlayerScore]
     let localNickname: String?
 
-    var body: some View {
-        guard topThree.count >= 3 else {
-            return AnyView(EmptyView())
-        }
-        let ordered: [(score: PlayerScore, rank: Int, height: CGFloat)] = [
-            (topThree[1], 2, 104),
-            (topThree[0], 1, 140),
-            (topThree[2], 3, 84),
+    private struct Step {
+        let player: PlayerScore
+        let rank: Int
+        let height: CGFloat
+    }
+
+    private var steps: [Step] {
+        guard topThree.count >= 3 else { return [] }
+        return [
+            Step(player: topThree[1], rank: 2, height: 104),
+            Step(player: topThree[0], rank: 1, height: 140),
+            Step(player: topThree[2], rank: 3, height: 84),
         ]
-        return AnyView(
+    }
+
+    var body: some View {
+        if !steps.isEmpty {
             HStack(alignment: .bottom, spacing: DSSpacing.xs + 2) {
-                ForEach(Array(ordered.enumerated()), id: \.offset) { _, entry in
+                ForEach(steps, id: \.rank) { step in
                     PodiumColumn(
-                        player: entry.score,
-                        rank: entry.rank,
-                        height: entry.height,
-                        isYou: entry.score.nickname == localNickname
+                        player: step.player,
+                        rank: step.rank,
+                        height: step.height,
+                        isYou: step.player.nickname == localNickname
                     )
                 }
             }
             .padding(.horizontal, DSSpacing.l)
-        )
+        }
     }
 }
 
